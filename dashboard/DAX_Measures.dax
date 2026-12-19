@@ -295,10 +295,10 @@ IF (
 )
 
 Selected Period =
-VAR FirstDate = CALCULATE ( MIN ( Dim_Date[FullDate] ), Fact_Loans )
+VAR MinDate = CALCULATE ( MIN ( Dim_Date[FullDate] ), Fact_Loans )
 VAR MaxDate   = CALCULATE ( MAX ( Dim_Date[FullDate] ), Fact_Loans )
 RETURN
-    "Loans originated " & FORMAT ( FirstDate, "mmm yyyy" ) & " – " & FORMAT ( MaxDate, "mmm yyyy" )
+    "Loans originated " & FORMAT ( MinDate, "mmm yyyy" ) & " – " & FORMAT ( MaxDate, "mmm yyyy" )
 
 // Title of the drill-through page
 Segment Title =
