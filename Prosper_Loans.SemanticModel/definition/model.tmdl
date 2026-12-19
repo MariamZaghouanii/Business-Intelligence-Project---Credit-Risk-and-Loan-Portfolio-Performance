@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-TN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Dim_Date","Dim_Borrower","Dim_LoanType","Dim_Location","Fact_Loans","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dim_Date
+ref table Dim_Borrower
+ref table Dim_LoanType
+ref table Dim_Location
+ref table Fact_Loans
+ref table _Measures
+
+ref cultureInfo en-US
+

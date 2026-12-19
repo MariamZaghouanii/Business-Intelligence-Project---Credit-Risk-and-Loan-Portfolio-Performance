@@ -1,0 +1,31 @@
+relationship 163a4d29-e05e-4cd2-a475-77ca6880d03d
+	isActive: false
+	fromColumn: Fact_Loans.ClosedDateKey
+	toColumn: Dim_Date.DateKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 5388192d-8a95-40e9-9cec-ca5f24fd5024
+	fromColumn: Fact_Loans.OriginationDateKey
+	toColumn: Dim_Date.DateKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 9df92778-5c74-427a-a7a5-7010ce07c6a5
+	fromColumn: Fact_Loans.BorrowerKey
+	toColumn: Dim_Borrower.BorrowerKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 2cd9289a-77fa-4df8-a3c6-fc176c24c3aa
+	fromColumn: Fact_Loans.LoanTypeKey
+	toColumn: Dim_LoanType.LoanTypeKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 9c937e5c-d9f5-4cb8-92a3-05b1165309d2
+	fromColumn: Fact_Loans.LocationKey
+	toColumn: Dim_Location.LocationKey
+
+	annotation PBI_IsFromSource = FS
+

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1021c1840272eaa0568d",
+  "position": {
+    "x": 987.5,
+    "y": 440,
+    "z": 7,
+    "height": 300,
+    "width": 668.75,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Loss Rate"
+                }
+              },
+              "queryRef": "_Measures.Loss Rate",
+              "nativeQueryRef": "Loss Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Recovery Rate"
+                }
+              },
+              "queryRef": "_Measures.Recovery Rate",
+              "nativeQueryRef": "Recovery Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Return"
+                }
+              },
+              "queryRef": "_Measures.Net Return",
+              "nativeQueryRef": "Net Return"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "High-Risk Concentration"
+                }
+              },
+              "queryRef": "_Measures.High-Risk Concentration",
+              "nativeQueryRef": "High-Risk Concentration"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

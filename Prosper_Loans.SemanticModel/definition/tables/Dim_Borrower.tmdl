@@ -1,0 +1,89 @@
+table Dim_Borrower
+	lineageTag: dfb8dddd-c850-4f88-9a07-63a083a3bd3e
+
+	column BorrowerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 23e11fab-0957-41f4-b6d2-059fd22e6115
+		summarizeBy: none
+		sourceColumn: BorrowerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MemberKey
+		dataType: string
+		lineageTag: 46a5560f-828c-4d8a-ac8a-f8514837a8bd
+		summarizeBy: none
+		sourceColumn: MemberKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmploymentLabel
+		dataType: string
+		lineageTag: 19c99c52-b68d-4948-9d49-2cdb8b509a13
+		summarizeBy: none
+		sourceColumn: EmploymentLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncomeBracket
+		dataType: string
+		isHidden
+		lineageTag: 3aa93f68-9442-4224-a2eb-dcdff8be70e2
+		summarizeBy: none
+		sourceColumn: IncomeBracket
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column OccupationLabel
+		dataType: string
+		lineageTag: 29f1f1ad-3cfc-41ce-b25c-548553db69f7
+		summarizeBy: none
+		sourceColumn: OccupationLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeownerStatus
+		dataType: string
+		lineageTag: b7f07965-87b2-4bc3-a28b-e7578af023a8
+		summarizeBy: none
+		sourceColumn: HomeownerStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncomeBracketOrder =
+			
+			SWITCH ( Dim_Borrower[IncomeBracket],
+			    "Not employed", 1, "$0", 2, "$1-24,999", 3, "$25,000-49,999", 4,
+			    "$50,000-74,999", 5, "$75,000-99,999", 6, "$100,000+", 7, 8 )
+		isHidden
+		formatString: 0
+		lineageTag: 85c6537c-ffb1-4389-84e5-9071ba57f527
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Income Range' = Dim_Borrower[IncomeBracket]
+		lineageTag: 7fac82c8-d4c7-47fe-b463-5ac22d0274f7
+		summarizeBy: none
+		sortByColumn: IncomeBracketOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Borrower = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "Prosper_DW"),
+				    dbo_Dim_Borrower = Source{[Schema="dbo",Item="Dim_Borrower"]}[Data]
+				in
+				    dbo_Dim_Borrower
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,58 @@
+table Dim_LoanType
+	lineageTag: b28a6ec6-c96b-46ce-94b7-1444b454d182
+
+	column LoanTypeKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4958ad72-a189-46b7-8931-6a0ee91e4ee2
+		summarizeBy: none
+		sourceColumn: LoanTypeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column TermMonths
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f43c366-9122-4593-b062-48a9dd304237
+		summarizeBy: none
+		sourceColumn: TermMonths
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoanPurposeCode
+		dataType: int64
+		formatString: 0
+		lineageTag: ae15c9ea-f44d-4a69-b3a4-1d56cdcb7d48
+		summarizeBy: none
+		sourceColumn: LoanPurposeCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoanPurposeLabel
+		dataType: string
+		lineageTag: 22df9b84-1756-48a4-aa03-69fc584c3de0
+		summarizeBy: none
+		sourceColumn: LoanPurposeLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column TermLabel = FORMAT ( Dim_LoanType[TermMonths], "0" ) & " months"
+		lineageTag: 61c6c8fb-952f-4a52-ad1f-a78e9de405df
+		summarizeBy: none
+		sortByColumn: TermMonths
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_LoanType = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "Prosper_DW"),
+				    dbo_Dim_LoanType = Source{[Schema="dbo",Item="Dim_LoanType"]}[Data]
+				in
+				    dbo_Dim_LoanType
+
+	annotation PBI_ResultType = Table
+

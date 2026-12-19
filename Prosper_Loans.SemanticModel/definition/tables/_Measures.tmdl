@@ -1,0 +1,171 @@
+table _Measures
+	lineageTag: ca343672-9dbb-49a6-8a72-aa8878096410
+
+	measure 'Total Loan Volume' = SUM ( Fact_Loans[LoanOriginalAmount] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: aa50c892-5b30-4673-80d6-03275184e5dd
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Number of Loans' = COUNTROWS ( Fact_Loans )
+		formatString: #,0
+		lineageTag: 290d8ec9-e2dd-4e15-a6dd-451ec769a525
+
+	measure 'Average Loan Size' = DIVIDE ( [Total Loan Volume], [Number of Loans] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: dbe6563b-6dff-483a-958b-7faef6b2859e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Closed Loans' =
+			
+			CALCULATE ( [Number of Loans], KEEPFILTERS ( Fact_Loans[StatusGroup] IN { "Completed", "Defaulted" } ) )
+		formatString: #,0
+		lineageTag: cf915f31-4560-469b-a849-b2656bcc7d36
+
+	measure 'Defaulted Loans' =
+			
+			CALCULATE ( [Number of Loans], KEEPFILTERS ( Fact_Loans[StatusGroup] = "Defaulted" ) )
+		formatString: #,0
+		lineageTag: fd05a5d2-defa-492c-a4ff-1446253afd97
+
+	measure 'Default Rate' = DIVIDE ( [Defaulted Loans], [Closed Loans] )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 9e67bd7f-73e2-4fef-86fb-f29ba07999ae
+
+	measure 'Closed Volume' =
+			
+			CALCULATE ( [Total Loan Volume], KEEPFILTERS ( Fact_Loans[StatusGroup] IN { "Completed", "Defaulted" } ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 457d88ee-bd4f-44ec-97f6-2b35116d9777
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Loss Rate' =
+			
+			DIVIDE (
+			    CALCULATE ( SUM ( Fact_Loans[NetPrincipalLoss] ), KEEPFILTERS ( Fact_Loans[StatusGroup] IN { "Completed", "Defaulted" } ) ),
+			    [Closed Volume] )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: e8e008b3-9766-46d6-a077-64e4e30a37ce
+
+	measure 'Recovery Rate' =
+			
+			DIVIDE (
+			    SUM ( Fact_Loans[GrossPrincipalLoss] ) - SUM ( Fact_Loans[NetPrincipalLoss] ),
+			    SUM ( Fact_Loans[GrossPrincipalLoss] ) )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: b5bf0901-96c9-4fb6-815c-352b9201238f
+
+	measure 'Weighted Avg Borrower Rate' =
+			
+			DIVIDE ( SUMX ( Fact_Loans, Fact_Loans[BorrowerRate] * Fact_Loans[LoanOriginalAmount] ), [Total Loan Volume] )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: d9b137bb-6351-41b6-b92d-e0e276333536
+
+	measure 'Net Return Amount' =
+			
+			CALCULATE (
+			    SUM ( Fact_Loans[InterestAndFees] ) + SUM ( Fact_Loans[ServiceFees] )
+			        + SUM ( Fact_Loans[CollectionFees] ) - SUM ( Fact_Loans[NetPrincipalLoss] ),
+			    KEEPFILTERS ( Fact_Loans[StatusGroup] IN { "Completed", "Defaulted" } ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: dfe3c7a4-73e1-4617-a7f2-f825418780f4
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Net Return' = DIVIDE ( [Net Return Amount], [Closed Volume] )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: e5e32bf9-23fb-4515-bed2-2bc213193bb4
+
+	measure 'High-Risk Concentration' =
+			
+			DIVIDE (
+			    CALCULATE ( [Total Loan Volume], KEEPFILTERS ( Fact_Loans[RiskGrade] IN { "D", "E", "HR" } ) ),
+			    [Total Loan Volume] )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 6de09a8f-348c-4b5f-a71a-e8f0a81d410c
+
+	measure 'Volume YoY Growth' =
+			
+			IF ( HASONEVALUE ( Dim_Date[CalendarYear] ),
+			    VAR PrevYear = CALCULATE ( [Total Loan Volume], SAMEPERIODLASTYEAR ( Dim_Date[FullDate] ) )
+			    RETURN DIVIDE ( [Total Loan Volume] - PrevYear, PrevYear ) )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 4252a9ca-2d3a-46e8-856b-92d797e87095
+
+	measure 'Default Rate Target' = 0.25
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: eb513f80-b18b-4131-8f1d-2f0c690b8c99
+
+	measure 'Loss Rate Target' = 0.15
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: a615b269-6b0b-4f17-b11d-207ce50b6939
+
+	measure 'Recovery Rate Target' = 0.05
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: b5f57b4c-bd95-4a02-842d-eedbe78fe1bd
+
+	measure 'High-Risk Target' = 0.25
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: 6626846c-217b-4556-a57d-e4cbe27458d4
+
+	measure 'Default Rate Color' = IF ( NOT ISBLANK ( [Default Rate] ), IF ( [Default Rate] <= [Default Rate Target], "#1A9E77", "#D64550" ) )
+		lineageTag: 9c870114-69e1-478c-a4a3-8051a9d8a5d9
+
+	measure 'Loss Rate Color' = IF ( NOT ISBLANK ( [Loss Rate] ), IF ( [Loss Rate] <= [Loss Rate Target], "#1A9E77", "#D64550" ) )
+		lineageTag: 5220267a-d992-44d0-b8e9-bd7f2d9dfd70
+
+	measure 'Recovery Rate Color' = IF ( NOT ISBLANK ( [Recovery Rate] ), IF ( [Recovery Rate] >= [Recovery Rate Target], "#1A9E77", "#D64550" ) )
+		lineageTag: 3b1a2530-b95f-448e-9d6f-c63bcb8bf965
+
+	measure 'High-Risk Color' = IF ( NOT ISBLANK ( [High-Risk Concentration] ), IF ( [High-Risk Concentration] <= [High-Risk Target], "#1A9E77", "#D64550" ) )
+		lineageTag: 86fcb56a-ac82-4780-8452-42f704f1b981
+
+	measure 'Net Return Color' = IF ( NOT ISBLANK ( [Net Return] ), IF ( [Net Return] >= 0, "#1A9E77", "#D64550" ) )
+		lineageTag: c294e7ff-2053-47d3-9b0a-8b3f0ec95a96
+
+	measure 'Open Loans' = CALCULATE ( [Number of Loans], KEEPFILTERS ( Fact_Loans[StatusGroup] = "Open" ) )
+		formatString: #,0
+		lineageTag: d8f03b53-6425-40dc-83b8-ec7c3b8af3f8
+
+	measure 'Volume YTD' = TOTALYTD ( [Total Loan Volume], Dim_Date[FullDate] )
+		formatString: #,0\ "DT";-#,0\ "DT";#,0\ "DT"
+		lineageTag: f28b3be0-36bb-458a-a7d9-4b0e1a2f7bb5
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-TN"}
+
+	measure 'Closed Loans (by Closing Date)' = CALCULATE ( [Closed Loans], USERELATIONSHIP ( Fact_Loans[ClosedDateKey], Dim_Date[DateKey] ) )
+		formatString: #,0
+		lineageTag: 4356040a-7c9e-45dc-8634-994008cf2827
+
+	measure 'Defaulted Loans (by Closing Date)' = CALCULATE ( [Defaulted Loans], USERELATIONSHIP ( Fact_Loans[ClosedDateKey], Dim_Date[DateKey] ) )
+		formatString: #,0
+		lineageTag: 048f9ee3-2e7b-4fc8-90ef-a4c798286ccd
+
+	measure 'Purpose Default Rank' =
+			
+			IF ( ISINSCOPE ( Dim_LoanType[LoanPurposeLabel] ),
+			    RANKX ( ALLSELECTED ( Dim_LoanType[LoanPurposeLabel] ), [Default Rate], , DESC, DENSE ) )
+		formatString: 0
+		lineageTag: acc4905c-bc12-4f67-9b53-9197d3ca2238
+
+	measure 'Selected Period' =
+			
+			"Loans originated "
+			    & FORMAT ( CALCULATE ( MIN ( Dim_Date[FullDate] ), Fact_Loans ), "mmm yyyy" ) & " – "
+			    & FORMAT ( CALCULATE ( MAX ( Dim_Date[FullDate] ), Fact_Loans ), "mmm yyyy" )
+		lineageTag: b085ae81-e608-46ed-b10e-929c4bce0afe
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

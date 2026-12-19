@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 428.31313425732628,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 578.31313425732628,
+            "y": -50
+          },
+          "nodeIndex": "Dim_Borrower",
+          "nodeLineageTag": "dfb8dddd-c850-4f88-9a07-63a083a3bd3e",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.32473301697758,
+            "y": 431.76654581595449
+          },
+          "nodeIndex": "Dim_Date",
+          "nodeLineageTag": "5cbfe6d8-0fc2-4733-bff1-88628d7eabd3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 80.847555505272567,
+            "y": 574.35085376025017
+          },
+          "nodeIndex": "Dim_LoanType",
+          "nodeLineageTag": "b28a6ec6-c96b-46ce-94b7-1444b454d182",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 70.87426312630555
+          },
+          "nodeIndex": "Dim_Location",
+          "nodeLineageTag": "c3dfb350-776e-47a8-b3b4-9d2cf97f0539",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.18678807989249,
+            "y": 224.17881718734805
+          },
+          "nodeIndex": "Fact_Loans",
+          "nodeLineageTag": "3a0af9f7-132b-4759-893f-1693a22c9c84",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852.32473301697758,
+            "y": 348.17542688012509
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "ca343672-9dbb-49a6-8a72-aa8878096410",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 42.96875,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

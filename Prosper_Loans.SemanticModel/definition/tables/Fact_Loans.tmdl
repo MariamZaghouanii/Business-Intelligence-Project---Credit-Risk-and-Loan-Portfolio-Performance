@@ -1,0 +1,261 @@
+table Fact_Loans
+	lineageTag: 3a0af9f7-132b-4759-893f-1693a22c9c84
+
+	column FactLoanKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a3f3dfd9-a65e-4379-be71-dbfd8a746cad
+		summarizeBy: count
+		sourceColumn: FactLoanKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ListingKey
+		dataType: string
+		lineageTag: c50c39a3-24a5-4e36-8617-3c2849a0e3ac
+		summarizeBy: none
+		sourceColumn: ListingKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OriginationDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: d0a5d676-5214-4581-893e-4cf3d062a114
+		summarizeBy: none
+		sourceColumn: OriginationDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClosedDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a71e004d-a8ce-451a-99b9-5e565832e881
+		summarizeBy: count
+		sourceColumn: ClosedDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column BorrowerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f2b5399a-b3ef-45a5-a480-8dc853926b66
+		summarizeBy: none
+		sourceColumn: BorrowerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 14956a23-1554-41fe-b7f0-d4763e49e0a6
+		summarizeBy: none
+		sourceColumn: LocationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoanTypeKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a5bd82b-7b4f-458f-b485-6c4228654cdd
+		summarizeBy: none
+		sourceColumn: LoanTypeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoanStatus
+		dataType: string
+		lineageTag: 42285a43-204c-4621-9b23-2d8e854a69cc
+		summarizeBy: none
+		sourceColumn: LoanStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProsperRating_Alpha
+		dataType: string
+		lineageTag: 7eb77600-f86e-49ba-992a-020d99078e7f
+		summarizeBy: none
+		sourceColumn: ProsperRating_Alpha
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreditGrade
+		dataType: string
+		lineageTag: e14fa491-8488-4f5c-9fbb-4aec21aab625
+		summarizeBy: none
+		sourceColumn: CreditGrade
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProsperScore
+		dataType: double
+		lineageTag: 502e639c-1c86-4286-a77b-1915267374b8
+		summarizeBy: sum
+		sourceColumn: ProsperScore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LoanOriginalAmount
+		dataType: double
+		lineageTag: 03cc8571-99f7-44dd-b38d-ddc791a63224
+		summarizeBy: sum
+		sourceColumn: LoanOriginalAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StatedMonthlyIncome
+		dataType: double
+		lineageTag: b4055e2e-54b6-4220-8674-f26797bffcd2
+		summarizeBy: sum
+		sourceColumn: StatedMonthlyIncome
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BorrowerAPR
+		dataType: double
+		lineageTag: 5e769a76-d7ff-434b-9588-252a949a62df
+		summarizeBy: sum
+		sourceColumn: BorrowerAPR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BorrowerRate
+		dataType: double
+		lineageTag: bcf03007-58ff-4d84-9077-00eb318ab74c
+		summarizeBy: sum
+		sourceColumn: BorrowerRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InterestAndFees
+		dataType: double
+		lineageTag: 3ed7c6d3-ff13-47be-ac57-fd15a4cf75d9
+		summarizeBy: sum
+		sourceColumn: InterestAndFees
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ServiceFees
+		dataType: double
+		lineageTag: 1f0a277a-4d33-424c-8aa4-fce7e421b8c5
+		summarizeBy: sum
+		sourceColumn: ServiceFees
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CollectionFees
+		dataType: double
+		lineageTag: 116fccba-2162-4aac-bf58-64fee532304c
+		summarizeBy: sum
+		sourceColumn: CollectionFees
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrossPrincipalLoss
+		dataType: double
+		lineageTag: 5d0b90cc-01e8-48e1-ba54-48fba06cfd94
+		summarizeBy: sum
+		sourceColumn: GrossPrincipalLoss
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NetPrincipalLoss
+		dataType: double
+		lineageTag: d2d10aaf-27d2-4160-a92e-1d5cbb6860ce
+		summarizeBy: sum
+		sourceColumn: NetPrincipalLoss
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CustomerPayments
+		dataType: double
+		lineageTag: eab3084a-3a9b-40dc-998a-636c6aa5903e
+		summarizeBy: sum
+		sourceColumn: CustomerPayments
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CustomerPrincipalPayments
+		dataType: double
+		lineageTag: 55902399-ad1b-4380-ac38-2367fe01d68e
+		summarizeBy: sum
+		sourceColumn: CustomerPrincipalPayments
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StatusGroup =
+			
+			SWITCH ( TRUE (),
+			    Fact_Loans[LoanStatus] IN { "Chargedoff", "Defaulted" }, "Defaulted",
+			    Fact_Loans[LoanStatus] = "Completed", "Completed",
+			    Fact_Loans[LoanStatus] = "Cancelled", "Cancelled",
+			    "Open" )
+		lineageTag: ba79916a-a6e5-4487-be45-9b7b52e0066c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column RiskGrade =
+			
+			VAR NewRating = Fact_Loans[ProsperRating_Alpha]
+			VAR OldRating = Fact_Loans[CreditGrade]
+			RETURN
+			    IF ( NewRating <> "", NewRating, IF ( OldRating <> "", OldRating, "Unrated" ) )
+		lineageTag: fb914ed6-b1de-45e5-a54f-b41e82521855
+		summarizeBy: none
+		sortByColumn: RiskGradeOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column RiskGradeOrder =
+			
+			VAR NewRating = Fact_Loans[ProsperRating_Alpha]
+			VAR OldRating = Fact_Loans[CreditGrade]
+			VAR Grade = IF ( NewRating <> "", NewRating, IF ( OldRating <> "", OldRating, "Unrated" ) )
+			RETURN
+			    SWITCH ( Grade, "AA", 1, "A", 2, "B", 3, "C", 4, "D", 5, "E", 6, "HR", 7, "NC", 8, 9 )
+		formatString: 0
+		lineageTag: 973572a4-7666-424f-b51f-76d5802fda2e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Loans = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "Prosper_DW"),
+				    dbo_Fact_Loans = Source{[Schema="dbo",Item="Fact_Loans"]}[Data]
+				in
+				    dbo_Fact_Loans
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
