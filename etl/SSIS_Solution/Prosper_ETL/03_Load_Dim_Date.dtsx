@@ -1,0 +1,1174 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/19/2026 4:30:12 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="3SH-LAPTOP"
+  DTS:CreatorName="3SH-LAPTOP\kouai"
+  DTS:DTSID="{696CBAA6-9C62-552A-BA3F-E25558AA8BA5}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="03_Load_Dim_Date"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{7AA53B53-C43B-4250-8050-964DF1A21BF2}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_Prosper_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{1399328D-92F4-5EF7-8273-D8261402E225}"
+      DTS:ObjectName="CM_Prosper_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=Prosper_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-03_Load_Dim_Date;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{63E6C44E-F72A-564E-96CD-531EB6AA66E6}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsLoaded">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{AB7C761A-7D50-5A7B-8E96-25019F41C4F2}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsRead">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1588C0EF-8DF5-5F58-95B2-AC75AAE692D5}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsRejected">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{21E3B681-1F32-5BD1-8C8F-EEFC2E853D8F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsUnchanged">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT Load Dim_Date"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{924F2C40-B8C0-5E42-8BDF-D666EC5763D6}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT Load Dim_Date">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT Load Dim_Date\CSPL New or existing"
+              componentClassID="Microsoft.ConditionalSplit"
+              description="Conditional Split"
+              name="CSPL New or existing"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT Load Dim_Date\CSPL New or existing.Inputs[Conditional Split Input]"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Dim_Date\CSPL New or existing.Inputs[Conditional Split Input].Columns[ExistingKey]"
+                      cachedDataType="i4"
+                      cachedName="ExistingKey"
+                      lineageId="Package\DFT Load Dim_Date\LKP Existing date.Outputs[Lookup Match Output].Columns[ExistingKey]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Dim_Date\CSPL New or existing.Outputs[New]"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="New"
+                  synchronousInputId="Package\DFT Load Dim_Date\CSPL New or existing.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      name="EvaluationOrder">0</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      name="Expression">ISNULL(#{Package\DFT Load Dim_Date\LKP Existing date.Outputs[Lookup Match Output].Columns[ExistingKey]})</property>
+                    <property
+                      dataType="System.String"
+                      expressionType="Notify"
+                      name="FriendlyExpression">ISNULL(ExistingKey)</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Dim_Date\CSPL New or existing.Outputs[Existing]"
+                  exclusionGroup="1"
+                  name="Existing"
+                  synchronousInputId="Package\DFT Load Dim_Date\CSPL New or existing.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Dim_Date\CSPL New or existing.Outputs[Conditional Split Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\DFT Load Dim_Date\CSPL New or existing.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\CSPL New or existing.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_Date\CSPL New or existing.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\CSPL New or existing.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_Date\CSPL New or existing.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Dim_Date\DST Dim_Date"
+              componentClassID="Microsoft.OLEDBDestination"
+              description="OLE DB Destination"
+              name="DST Dim_Date"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowset">[dbo].[Dim_Date]</property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Dim_Date\DST Dim_Date.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Prosper_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Prosper_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].Columns[FullDate]"
+                      cachedDataType="dbDate"
+                      cachedName="FullDate"
+                      externalMetadataColumnId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[FullDate]"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[FullDate]" />
+                    <inputColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].Columns[CalendarYear]"
+                      cachedDataType="i2"
+                      cachedName="CalendarYear"
+                      externalMetadataColumnId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[CalendarYear]"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[CalendarYear]" />
+                    <inputColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].Columns[QuarterNumber]"
+                      cachedDataType="ui1"
+                      cachedName="QuarterNumber"
+                      externalMetadataColumnId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[QuarterNumber]"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[QuarterNumber]" />
+                    <inputColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].Columns[QuarterLabel]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="QuarterLabel"
+                      externalMetadataColumnId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[QuarterLabel]"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[QuarterLabel]" />
+                    <inputColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].Columns[MonthNumber]"
+                      cachedDataType="ui1"
+                      cachedName="MonthNumber"
+                      externalMetadataColumnId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[MonthNumber]"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[MonthNumber]" />
+                    <inputColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].Columns[MonthName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="MonthName"
+                      externalMetadataColumnId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[MonthName]"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[MonthName]" />
+                    <inputColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].Columns[DayNumber]"
+                      cachedDataType="ui1"
+                      cachedName="DayNumber"
+                      externalMetadataColumnId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[DayNumber]"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[DayNumber]" />
+                    <inputColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].Columns[DayOfWeekNumber]"
+                      cachedDataType="ui1"
+                      cachedName="DayOfWeekNumber"
+                      externalMetadataColumnId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[DayOfWeekNumber]"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[DayOfWeekNumber]" />
+                    <inputColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].Columns[DayOfWeekName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="DayOfWeekName"
+                      externalMetadataColumnId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[DayOfWeekName]"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[DayOfWeekName]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[FullDate]"
+                      dataType="dbDate"
+                      name="FullDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[CalendarYear]"
+                      dataType="i2"
+                      name="CalendarYear" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[QuarterNumber]"
+                      dataType="ui1"
+                      name="QuarterNumber" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[QuarterLabel]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="QuarterLabel" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[MonthNumber]"
+                      dataType="ui1"
+                      name="MonthNumber" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[MonthName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="MonthName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[DayNumber]"
+                      dataType="ui1"
+                      name="DayNumber" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[DayOfWeekNumber]"
+                      dataType="ui1"
+                      name="DayOfWeekNumber" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input].ExternalColumns[DayOfWeekName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="DayOfWeekName" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Dim_Date\DST Dim_Date.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_Date\DST Dim_Date.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\DST Dim_Date.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_Date\DST Dim_Date.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Dim_Date\LKP Existing date"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Looks up values in a reference dataset by using exact matching."
+              name="LKP Existing date"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT DateKey, FullDate FROM dbo.Dim_Date;</property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommandParam"></property>
+                <property
+                  dataType="System.Int32"
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DateKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FullDate" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  dataType="System.String"
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Dim_Date\LKP Existing date.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Prosper_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Prosper_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Dim_Date\LKP Existing date.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Dim_Date\LKP Existing date.Inputs[Lookup Input].Columns[FullDate]"
+                      cachedDataType="dbDate"
+                      cachedName="FullDate"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[FullDate]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="JoinToReferenceColumn">FullDate</property>
+                        <property
+                          dataType="System.Null"
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Dim_Date\LKP Existing date.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT Load Dim_Date\LKP Existing date.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\LKP Existing date.Outputs[Lookup Match Output].Columns[ExistingKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT Load Dim_Date\LKP Existing date.Outputs[Lookup Match Output].Columns[ExistingKey]"
+                      name="ExistingKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="CopyFromReferenceColumn">DateKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Dim_Date\LKP Existing date.Outputs[Lookup No Match Output]"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT Load Dim_Date\LKP Existing date.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Dim_Date\LKP Existing date.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT Load Dim_Date\LKP Existing date.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\LKP Existing date.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_Date\LKP Existing date.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\LKP Existing date.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_Date\LKP Existing date.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Dim_Date\RC Rows loaded"
+              componentClassID="Microsoft.RowCount"
+              description="Counts rows as they pass through a data flow."
+              name="RC Rows loaded">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="VariableName">User::RowsLoaded</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Dim_Date\RC Rows loaded.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Dim_Date\RC Rows loaded.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT Load Dim_Date\RC Rows loaded.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Dim_Date\RC Rows read"
+              componentClassID="Microsoft.RowCount"
+              description="Counts rows as they pass through a data flow."
+              name="RC Rows read">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="VariableName">User::RowsRead</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Dim_Date\RC Rows read.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Dim_Date\RC Rows read.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT Load Dim_Date\RC Rows read.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Dim_Date\RC Rows unchanged"
+              componentClassID="Microsoft.RowCount"
+              description="Counts rows as they pass through a data flow."
+              name="RC Rows unchanged">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="VariableName">User::RowsUnchanged</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Dim_Date\RC Rows unchanged.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Dim_Date\RC Rows unchanged.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT Load Dim_Date\RC Rows unchanged.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource"
+              componentClassID="Microsoft.OLEDBSource"
+              description="OLE DB Source"
+              name="SRC vw_Etl_DimDateSource"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT FullDate, CalendarYear, QuarterNumber, QuarterLabel, MonthNumber, MonthName, DayNumber, DayOfWeekNumber, DayOfWeekName
+FROM dbo.vw_Etl_DimDateSource;</property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Prosper_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Prosper_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[FullDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].ExternalColumns[FullDate]"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[FullDate]"
+                      name="FullDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[CalendarYear]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].ExternalColumns[CalendarYear]"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[CalendarYear]"
+                      name="CalendarYear"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[QuarterNumber]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].ExternalColumns[QuarterNumber]"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[QuarterNumber]"
+                      name="QuarterNumber"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[QuarterLabel]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].ExternalColumns[QuarterLabel]"
+                      length="2"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[QuarterLabel]"
+                      name="QuarterLabel"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[MonthNumber]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].ExternalColumns[MonthNumber]"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[MonthNumber]"
+                      name="MonthNumber"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[MonthName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].ExternalColumns[MonthName]"
+                      length="20"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[MonthName]"
+                      name="MonthName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[DayNumber]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].ExternalColumns[DayNumber]"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[DayNumber]"
+                      name="DayNumber"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[DayOfWeekNumber]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].ExternalColumns[DayOfWeekNumber]"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[DayOfWeekNumber]"
+                      name="DayOfWeekNumber"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[DayOfWeekName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].ExternalColumns[DayOfWeekName]"
+                      length="20"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].Columns[DayOfWeekName]"
+                      name="DayOfWeekName"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].ExternalColumns[FullDate]"
+                      dataType="dbDate"
+                      name="FullDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].ExternalColumns[CalendarYear]"
+                      dataType="i2"
+                      name="CalendarYear" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].ExternalColumns[QuarterNumber]"
+                      dataType="ui1"
+                      name="QuarterNumber" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].ExternalColumns[QuarterLabel]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="QuarterLabel" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].ExternalColumns[MonthNumber]"
+                      dataType="ui1"
+                      name="MonthNumber" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].ExternalColumns[MonthName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="MonthName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].ExternalColumns[DayNumber]"
+                      dataType="ui1"
+                      name="DayNumber" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].ExternalColumns[DayOfWeekNumber]"
+                      dataType="ui1"
+                      name="DayOfWeekNumber" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output].ExternalColumns[DayOfWeekName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="DayOfWeekName" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[FullDate]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[FullDate]"
+                      name="FullDate" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[CalendarYear]"
+                      dataType="i2"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[CalendarYear]"
+                      name="CalendarYear" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[QuarterNumber]"
+                      dataType="ui1"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[QuarterNumber]"
+                      name="QuarterNumber" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[QuarterLabel]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[QuarterLabel]"
+                      name="QuarterLabel" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[MonthNumber]"
+                      dataType="ui1"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[MonthNumber]"
+                      name="MonthNumber" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[MonthName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[MonthName]"
+                      name="MonthName" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[DayNumber]"
+                      dataType="ui1"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[DayNumber]"
+                      name="DayNumber" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[DayOfWeekNumber]"
+                      dataType="ui1"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[DayOfWeekNumber]"
+                      name="DayOfWeekNumber" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[DayOfWeekName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[DayOfWeekName]"
+                      name="DayOfWeekName" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT Load Dim_Date.Paths[Existing]"
+              endId="Package\DFT Load Dim_Date\RC Rows unchanged.Inputs[Row Count Input 1]"
+              name="Existing"
+              startId="Package\DFT Load Dim_Date\CSPL New or existing.Outputs[Existing]" />
+            <path
+              refId="Package\DFT Load Dim_Date.Paths[Lookup Match Output]"
+              endId="Package\DFT Load Dim_Date\CSPL New or existing.Inputs[Conditional Split Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT Load Dim_Date\LKP Existing date.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT Load Dim_Date.Paths[New]"
+              endId="Package\DFT Load Dim_Date\RC Rows loaded.Inputs[Row Count Input 1]"
+              name="New"
+              startId="Package\DFT Load Dim_Date\CSPL New or existing.Outputs[New]" />
+            <path
+              refId="Package\DFT Load Dim_Date.Paths[OLE DB Source Output]"
+              endId="Package\DFT Load Dim_Date\RC Rows read.Inputs[Row Count Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT Load Dim_Date.Paths[Row Count Output 1]"
+              endId="Package\DFT Load Dim_Date\LKP Existing date.Inputs[Lookup Input]"
+              name="Row Count Output 1"
+              startId="Package\DFT Load Dim_Date\RC Rows read.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\DFT Load Dim_Date.Paths[Row Count Output 1 2]"
+              endId="Package\DFT Load Dim_Date\DST Dim_Date.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1 2"
+              startId="Package\DFT Load Dim_Date\RC Rows loaded.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log row counts"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{31ED9B86-149F-53D5-8910-B66C60355422}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log row counts"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1399328D-92F4-5EF7-8273-D8261402E225}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_LogEtlRun ?, ?, ?, ?, ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::RowsRead"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::RowsLoaded"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::RowsRejected"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="User::RowsUnchanged"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{94E1E994-59EC-5DF2-8F4B-A99CF6406C47}"
+      DTS:From="Package\DFT Load Dim_Date"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Log row counts" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="173.6,41.6"
+          Id="Package\DFT Load Dim_Date"
+          TopLeft="5.50000000000001,5.49999999999995" />
+        <NodeLayout
+          Size="148.8,41.6"
+          Id="Package\Log row counts"
+          TopLeft="17.9,107.1" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="92.3,47.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT Load Dim_Date">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="160,41.6"
+          Id="Package\DFT Load Dim_Date\LKP Existing date"
+          TopLeft="230.5,208.7" />
+        <NodeLayout
+          Size="145.6,41.6"
+          Id="Package\DFT Load Dim_Date\RC Rows read"
+          TopLeft="237.7,107.1" />
+        <NodeLayout
+          Size="148,41.6"
+          Id="Package\DFT Load Dim_Date\DST Dim_Date"
+          TopLeft="9.50000000000006,513.5" />
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\DFT Load Dim_Date\CSPL New or existing"
+          TopLeft="220.9,310.3" />
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\DFT Load Dim_Date\RC Rows loaded"
+          TopLeft="5.50000000000003,411.9" />
+        <NodeLayout
+          Size="212.8,41.6"
+          Id="Package\DFT Load Dim_Date\SRC vw_Etl_DimDateSource"
+          TopLeft="204.1,5.49999999999995" />
+        <NodeLayout
+          Size="176.8,41.6"
+          Id="Package\DFT Load Dim_Date\RC Rows unchanged"
+          TopLeft="222.1,411.9" />
+        <EdgeLayout
+          Id="Package\DFT Load Dim_Date.Paths[Row Count Output 1 2]"
+          TopLeft="83.5,453.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Dim_Date.Paths[New]"
+          TopLeft="281.966666666667,351.9">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-198.466666666667,59.9999999999999"
+              Start="0,0"
+              End="-198.466666666667,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.3185840707964" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.3185840707964"
+                    Point2="0,24.3185840707964"
+                    Point3="-4,24.3185840707964" />
+                  <mssgle:LineSegment
+                    End="-194.466666666667,24.3185840707964" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-194.466666666667,24.3185840707964"
+                    Point2="-198.466666666667,24.3185840707964"
+                    Point3="-198.466666666667,28.3185840707964" />
+                  <mssgle:LineSegment
+                    End="-198.466666666667,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-109.467376302083,29.3185840707964,20.4680859375,9.3974609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Dim_Date.Paths[Existing]"
+          TopLeft="339.033333333333,351.9">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-28.5333333333332,59.9999999999999"
+              Start="0,0"
+              End="-28.5333333333332,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.3185840707964" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.3185840707964"
+                    Point2="0,24.3185840707964"
+                    Point3="-4,24.3185840707964" />
+                  <mssgle:LineSegment
+                    End="-24.5333333333332,24.3185840707964" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-24.5333333333332,24.3185840707964"
+                    Point2="-28.5333333333332,24.3185840707964"
+                    Point3="-28.5333333333332,28.3185840707964" />
+                  <mssgle:LineSegment
+                    End="-28.5333333333332,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-31.5896549479166,29.3185840707964,34.6459765625,11.384765625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Dim_Date.Paths[Lookup Match Output]"
+          TopLeft="310.5,250.3">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,20.4453125,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Dim_Date.Paths[Row Count Output 1]"
+          TopLeft="310.5,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Dim_Date.Paths[OLE DB Source Output]"
+          TopLeft="310.5,47.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

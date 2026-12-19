@@ -1,0 +1,1380 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/19/2026 4:30:12 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="3SH-LAPTOP"
+  DTS:CreatorName="3SH-LAPTOP\kouai"
+  DTS:DTSID="{5FC90FB1-8682-5C7E-9FA3-406385B2AE80}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="06_Load_Dim_LoanType"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{168DB79E-B5C0-4138-B4E6-17B724CBBA88}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_Prosper_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{93609DCE-654B-50B8-A262-05FF4225593F}"
+      DTS:ObjectName="CM_Prosper_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=Prosper_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-06_Load_Dim_LoanType;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5C8BCBF6-0B67-5523-B064-E3B173BD8005}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsLoaded">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{26D9E240-7FB7-57AF-8593-2A79AD8C626E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsRead">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{45395F54-CEF3-53AC-B184-FBB962DC7139}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsRejected">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9081CCC1-5D53-5267-AF5C-691392842693}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsUnchanged">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT Load Dim_LoanType"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{BAACC194-3F72-5354-94F6-4A2069A4753D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT Load Dim_LoanType">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT Load Dim_LoanType\CNV Text to integer"
+              componentClassID="Microsoft.DataConvert"
+              description="Data Conversion"
+              name="CNV Text to integer"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT Load Dim_LoanType\CNV Text to integer.Inputs[Data Conversion Input]"
+                  description="Data Conversion Input"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Dim_LoanType\CNV Text to integer.Inputs[Data Conversion Input].Columns[Term]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Term"
+                      lineageId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Output].Columns[Term]" />
+                    <inputColumn
+                      refId="Package\DFT Load Dim_LoanType\CNV Text to integer.Inputs[Data Conversion Input].Columns[ListingCategory_numeric]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ListingCategory_numeric"
+                      lineageId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Output].Columns[ListingCategory_numeric]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\CNV Text to integer.Outputs[Data Conversion Output]"
+                  description="Data Conversion Output"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\DFT Load Dim_LoanType\CNV Text to integer.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\CNV Text to integer.Outputs[Data Conversion Output].Columns[TermMonths]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT Load Dim_LoanType\CNV Text to integer.Outputs[Data Conversion Output].Columns[TermMonths]"
+                      name="TermMonths"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Output].Columns[Term]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\CNV Text to integer.Outputs[Data Conversion Output].Columns[LoanPurposeCode]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT Load Dim_LoanType\CNV Text to integer.Outputs[Data Conversion Output].Columns[LoanPurposeCode]"
+                      name="LoanPurposeCode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Output].Columns[ListingCategory_numeric]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\CNV Text to integer.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\DFT Load Dim_LoanType\CNV Text to integer.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\CNV Text to integer.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_LoanType\CNV Text to integer.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\CNV Text to integer.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_LoanType\CNV Text to integer.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Dim_LoanType\CSPL New or existing"
+              componentClassID="Microsoft.ConditionalSplit"
+              description="Conditional Split"
+              name="CSPL New or existing"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT Load Dim_LoanType\CSPL New or existing.Inputs[Conditional Split Input]"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Dim_LoanType\CSPL New or existing.Inputs[Conditional Split Input].Columns[ExistingKey]"
+                      cachedDataType="i4"
+                      cachedName="ExistingKey"
+                      lineageId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Outputs[Lookup Match Output].Columns[ExistingKey]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\CSPL New or existing.Outputs[New]"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="New"
+                  synchronousInputId="Package\DFT Load Dim_LoanType\CSPL New or existing.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      name="EvaluationOrder">0</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      name="Expression">ISNULL(#{Package\DFT Load Dim_LoanType\LKP Existing loan type.Outputs[Lookup Match Output].Columns[ExistingKey]})</property>
+                    <property
+                      dataType="System.String"
+                      expressionType="Notify"
+                      name="FriendlyExpression">ISNULL(ExistingKey)</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\CSPL New or existing.Outputs[Existing]"
+                  exclusionGroup="1"
+                  name="Existing"
+                  synchronousInputId="Package\DFT Load Dim_LoanType\CSPL New or existing.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\CSPL New or existing.Outputs[Conditional Split Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\DFT Load Dim_LoanType\CSPL New or existing.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\CSPL New or existing.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_LoanType\CSPL New or existing.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\CSPL New or existing.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_LoanType\CSPL New or existing.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Dim_LoanType\DER Label default"
+              componentClassID="Microsoft.DerivedColumn"
+              description="Creates new column values by applying expressions to transformation input columns."
+              name="DER Label default"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT Load Dim_LoanType\DER Label default.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Dim_LoanType\DER Label default.Inputs[Derived Column Input].Columns[LoanPurposeLabel]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LoanPurposeLabel"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT Load Dim_LoanType\LKP Purpose label.Outputs[Lookup Match Output].Columns[LoanPurposeLabel]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          name="Expression">(DT_WSTR,100)REPLACENULL(#{Package\DFT Load Dim_LoanType\LKP Purpose label.Outputs[Lookup Match Output].Columns[LoanPurposeLabel]}, "Unknown")</property>
+                        <property
+                          dataType="System.String"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)REPLACENULL(LoanPurposeLabel, "Unknown")</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\DER Label default.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT Load Dim_LoanType\DER Label default.Inputs[Derived Column Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\DER Label default.Outputs[Derived Column Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT Load Dim_LoanType\DER Label default.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\DER Label default.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_LoanType\DER Label default.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\DER Label default.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_LoanType\DER Label default.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Dim_LoanType\DST Dim_LoanType"
+              componentClassID="Microsoft.OLEDBDestination"
+              description="OLE DB Destination"
+              name="DST Dim_LoanType"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowset">[dbo].[Dim_LoanType]</property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Prosper_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Prosper_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Inputs[OLE DB Destination Input].Columns[TermMonths]"
+                      cachedDataType="i4"
+                      cachedName="TermMonths"
+                      externalMetadataColumnId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Inputs[OLE DB Destination Input].ExternalColumns[TermMonths]"
+                      lineageId="Package\DFT Load Dim_LoanType\CNV Text to integer.Outputs[Data Conversion Output].Columns[TermMonths]" />
+                    <inputColumn
+                      refId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Inputs[OLE DB Destination Input].Columns[LoanPurposeCode]"
+                      cachedDataType="i4"
+                      cachedName="LoanPurposeCode"
+                      externalMetadataColumnId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Inputs[OLE DB Destination Input].ExternalColumns[LoanPurposeCode]"
+                      lineageId="Package\DFT Load Dim_LoanType\CNV Text to integer.Outputs[Data Conversion Output].Columns[LoanPurposeCode]" />
+                    <inputColumn
+                      refId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Inputs[OLE DB Destination Input].Columns[LoanPurposeLabel]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LoanPurposeLabel"
+                      externalMetadataColumnId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Inputs[OLE DB Destination Input].ExternalColumns[LoanPurposeLabel]"
+                      lineageId="Package\DFT Load Dim_LoanType\LKP Purpose label.Outputs[Lookup Match Output].Columns[LoanPurposeLabel]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Inputs[OLE DB Destination Input].ExternalColumns[LoanTypeKey]"
+                      dataType="i4"
+                      name="LoanTypeKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Inputs[OLE DB Destination Input].ExternalColumns[TermMonths]"
+                      dataType="i4"
+                      name="TermMonths" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Inputs[OLE DB Destination Input].ExternalColumns[LoanPurposeCode]"
+                      dataType="i4"
+                      name="LoanPurposeCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Inputs[OLE DB Destination Input].ExternalColumns[LoanPurposeLabel]"
+                      dataType="wstr"
+                      length="100"
+                      name="LoanPurposeLabel" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Dim_LoanType\LKP Existing loan type"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Looks up values in a reference dataset by using exact matching."
+              name="LKP Existing loan type"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT LoanTypeKey, TermMonths, LoanPurposeCode FROM dbo.Dim_LoanType;</property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommandParam"></property>
+                <property
+                  dataType="System.Int32"
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="LoanTypeKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="TermMonths" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="LoanPurposeCode" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  dataType="System.String"
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Prosper_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Prosper_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Inputs[Lookup Input].Columns[TermMonths]"
+                      cachedDataType="i4"
+                      cachedName="TermMonths"
+                      lineageId="Package\DFT Load Dim_LoanType\CNV Text to integer.Outputs[Data Conversion Output].Columns[TermMonths]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="JoinToReferenceColumn">TermMonths</property>
+                        <property
+                          dataType="System.Null"
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Inputs[Lookup Input].Columns[LoanPurposeCode]"
+                      cachedDataType="i4"
+                      cachedName="LoanPurposeCode"
+                      lineageId="Package\DFT Load Dim_LoanType\CNV Text to integer.Outputs[Data Conversion Output].Columns[LoanPurposeCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="JoinToReferenceColumn">LoanPurposeCode</property>
+                        <property
+                          dataType="System.Null"
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Outputs[Lookup Match Output].Columns[ExistingKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Outputs[Lookup Match Output].Columns[ExistingKey]"
+                      name="ExistingKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="CopyFromReferenceColumn">LoanTypeKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Outputs[Lookup No Match Output]"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Dim_LoanType\LKP Purpose label"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Looks up values in a reference dataset by using exact matching."
+              name="LKP Purpose label"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT LoanPurposeCode, LoanPurposeLabel FROM dbo.Ref_ListingCategory;</property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommandParam"></property>
+                <property
+                  dataType="System.Int32"
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="LoanPurposeCode" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="LoanPurposeLabel" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  dataType="System.String"
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Dim_LoanType\LKP Purpose label.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Prosper_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Prosper_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Dim_LoanType\LKP Purpose label.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Dim_LoanType\LKP Purpose label.Inputs[Lookup Input].Columns[LoanPurposeCode]"
+                      cachedDataType="i4"
+                      cachedName="LoanPurposeCode"
+                      lineageId="Package\DFT Load Dim_LoanType\CNV Text to integer.Outputs[Data Conversion Output].Columns[LoanPurposeCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="JoinToReferenceColumn">LoanPurposeCode</property>
+                        <property
+                          dataType="System.Null"
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\LKP Purpose label.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT Load Dim_LoanType\LKP Purpose label.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\LKP Purpose label.Outputs[Lookup Match Output].Columns[LoanPurposeLabel]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Copy Column"
+                      length="100"
+                      lineageId="Package\DFT Load Dim_LoanType\LKP Purpose label.Outputs[Lookup Match Output].Columns[LoanPurposeLabel]"
+                      name="LoanPurposeLabel"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="CopyFromReferenceColumn">LoanPurposeLabel</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\LKP Purpose label.Outputs[Lookup No Match Output]"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT Load Dim_LoanType\LKP Purpose label.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\LKP Purpose label.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT Load Dim_LoanType\LKP Purpose label.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\LKP Purpose label.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_LoanType\LKP Purpose label.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\LKP Purpose label.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_LoanType\LKP Purpose label.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Dim_LoanType\RC Rows loaded"
+              componentClassID="Microsoft.RowCount"
+              description="Counts rows as they pass through a data flow."
+              name="RC Rows loaded">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="VariableName">User::RowsLoaded</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Dim_LoanType\RC Rows loaded.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\RC Rows loaded.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT Load Dim_LoanType\RC Rows loaded.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Dim_LoanType\RC Rows read"
+              componentClassID="Microsoft.RowCount"
+              description="Counts rows as they pass through a data flow."
+              name="RC Rows read">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="VariableName">User::RowsRead</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Dim_LoanType\RC Rows read.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\RC Rows read.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT Load Dim_LoanType\RC Rows read.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Dim_LoanType\RC Rows unchanged"
+              componentClassID="Microsoft.RowCount"
+              description="Counts rows as they pass through a data flow."
+              name="RC Rows unchanged">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="VariableName">User::RowsUnchanged</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Dim_LoanType\RC Rows unchanged.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\RC Rows unchanged.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT Load Dim_LoanType\RC Rows unchanged.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource"
+              componentClassID="Microsoft.OLEDBSource"
+              description="OLE DB Source"
+              name="SRC vw_Etl_DimLoanTypeSource"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT Term, ListingCategory_numeric FROM dbo.vw_Etl_DimLoanTypeSource;</property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Prosper_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Prosper_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Output].Columns[Term]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Output].ExternalColumns[Term]"
+                      length="100"
+                      lineageId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Output].Columns[Term]"
+                      name="Term"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Output].Columns[ListingCategory_numeric]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Output].ExternalColumns[ListingCategory_numeric]"
+                      length="100"
+                      lineageId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Output].Columns[ListingCategory_numeric]"
+                      name="ListingCategory_numeric"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Output].ExternalColumns[Term]"
+                      dataType="wstr"
+                      length="100"
+                      name="Term" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Output].ExternalColumns[ListingCategory_numeric]"
+                      dataType="wstr"
+                      length="100"
+                      name="ListingCategory_numeric" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Error Output].Columns[Term]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Error Output].Columns[Term]"
+                      name="Term" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Error Output].Columns[ListingCategory_numeric]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Error Output].Columns[ListingCategory_numeric]"
+                      name="ListingCategory_numeric" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT Load Dim_LoanType.Paths[Data Conversion Output]"
+              endId="Package\DFT Load Dim_LoanType\LKP Purpose label.Inputs[Lookup Input]"
+              name="Data Conversion Output"
+              startId="Package\DFT Load Dim_LoanType\CNV Text to integer.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\DFT Load Dim_LoanType.Paths[Derived Column Output]"
+              endId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\DFT Load Dim_LoanType\DER Label default.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT Load Dim_LoanType.Paths[Existing]"
+              endId="Package\DFT Load Dim_LoanType\RC Rows unchanged.Inputs[Row Count Input 1]"
+              name="Existing"
+              startId="Package\DFT Load Dim_LoanType\CSPL New or existing.Outputs[Existing]" />
+            <path
+              refId="Package\DFT Load Dim_LoanType.Paths[Lookup Match Output]"
+              endId="Package\DFT Load Dim_LoanType\DER Label default.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT Load Dim_LoanType\LKP Purpose label.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT Load Dim_LoanType.Paths[Lookup Match Output 2]"
+              endId="Package\DFT Load Dim_LoanType\CSPL New or existing.Inputs[Conditional Split Input]"
+              name="Lookup Match Output 2"
+              startId="Package\DFT Load Dim_LoanType\LKP Existing loan type.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT Load Dim_LoanType.Paths[New]"
+              endId="Package\DFT Load Dim_LoanType\RC Rows loaded.Inputs[Row Count Input 1]"
+              name="New"
+              startId="Package\DFT Load Dim_LoanType\CSPL New or existing.Outputs[New]" />
+            <path
+              refId="Package\DFT Load Dim_LoanType.Paths[OLE DB Source Output]"
+              endId="Package\DFT Load Dim_LoanType\RC Rows read.Inputs[Row Count Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT Load Dim_LoanType.Paths[Row Count Output 1]"
+              endId="Package\DFT Load Dim_LoanType\CNV Text to integer.Inputs[Data Conversion Input]"
+              name="Row Count Output 1"
+              startId="Package\DFT Load Dim_LoanType\RC Rows read.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\DFT Load Dim_LoanType.Paths[Row Count Output 1 2]"
+              endId="Package\DFT Load Dim_LoanType\DST Dim_LoanType.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1 2"
+              startId="Package\DFT Load Dim_LoanType\RC Rows loaded.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log row counts"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{CC09C408-7A2D-52C3-8BCF-126BD4690A24}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log row counts"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{93609DCE-654B-50B8-A262-05FF4225593F}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_LogEtlRun ?, ?, ?, ?, ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::RowsRead"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::RowsLoaded"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::RowsRejected"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="User::RowsUnchanged"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{70809B07-BE93-54AF-8132-21DF929D2C36}"
+      DTS:From="Package\DFT Load Dim_LoanType"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Log row counts" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="197.6,41.6"
+          Id="Package\DFT Load Dim_LoanType"
+          TopLeft="5.50000000000001,5.49999999999995" />
+        <NodeLayout
+          Size="148.8,41.6"
+          Id="Package\Log row counts"
+          TopLeft="29.9,107.1" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="104.3,47.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT Load Dim_LoanType">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\DFT Load Dim_LoanType\DER Label default"
+          TopLeft="237.7,411.9" />
+        <NodeLayout
+          Size="182.4,41.6"
+          Id="Package\DFT Load Dim_LoanType\LKP Existing loan type"
+          TopLeft="227.7,513.5" />
+        <NodeLayout
+          Size="176.8,41.6"
+          Id="Package\DFT Load Dim_LoanType\RC Rows unchanged"
+          TopLeft="230.5,716.699999999999" />
+        <NodeLayout
+          Size="169.6,41.6"
+          Id="Package\DFT Load Dim_LoanType\CNV Text to integer"
+          TopLeft="234.1,208.7" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\DFT Load Dim_LoanType\LKP Purpose label"
+          TopLeft="236.5,310.3" />
+        <NodeLayout
+          Size="145.6,41.6"
+          Id="Package\DFT Load Dim_LoanType\RC Rows read"
+          TopLeft="246.1,107.1" />
+        <NodeLayout
+          Size="172.8,41.6"
+          Id="Package\DFT Load Dim_LoanType\DST Dim_LoanType"
+          TopLeft="5.50000000000009,818.299999999999" />
+        <NodeLayout
+          Size="237.6,41.6"
+          Id="Package\DFT Load Dim_LoanType\SRC vw_Etl_DimLoanTypeSource"
+          TopLeft="200.1,5.49999999999995" />
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\DFT Load Dim_LoanType\CSPL New or existing"
+          TopLeft="229.3,615.099999999999" />
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\DFT Load Dim_LoanType\RC Rows loaded"
+          TopLeft="13.9000000000001,716.699999999999" />
+        <EdgeLayout
+          Id="Package\DFT Load Dim_LoanType.Paths[Lookup Match Output 2]"
+          TopLeft="318.9,555.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,20.4453124999999,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Dim_LoanType.Paths[Derived Column Output]"
+          TopLeft="318.9,453.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Dim_LoanType.Paths[Lookup Match Output]"
+          TopLeft="318.9,351.9">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,20.4453124999999,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Dim_LoanType.Paths[Data Conversion Output]"
+          TopLeft="318.9,250.3">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Dim_LoanType.Paths[Row Count Output 1]"
+          TopLeft="318.9,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Dim_LoanType.Paths[OLE DB Source Output]"
+          TopLeft="318.9,47.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Dim_LoanType.Paths[Row Count Output 1 2]"
+          TopLeft="91.9000000000001,758.299999999999">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Dim_LoanType.Paths[New]"
+          TopLeft="290.366666666667,656.699999999999">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-198.466666666667,59.9999999999999"
+              Start="0,0"
+              End="-198.466666666667,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.3185840707964" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.3185840707964"
+                    Point2="0,24.3185840707964"
+                    Point3="-4,24.3185840707964" />
+                  <mssgle:LineSegment
+                    End="-194.466666666667,24.3185840707964" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-194.466666666667,24.3185840707964"
+                    Point2="-198.466666666667,24.3185840707964"
+                    Point3="-198.466666666667,28.3185840707964" />
+                  <mssgle:LineSegment
+                    End="-198.466666666667,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-109.467376302083,29.3185840707964,20.4680859375,9.3974609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Dim_LoanType.Paths[Existing]"
+          TopLeft="347.433333333333,656.699999999999">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-28.5333333333333,59.9999999999999"
+              Start="0,0"
+              End="-28.5333333333333,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.3185840707964" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.3185840707964"
+                    Point2="0,24.3185840707964"
+                    Point3="-4,24.3185840707964" />
+                  <mssgle:LineSegment
+                    End="-24.5333333333333,24.3185840707964" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-24.5333333333333,24.3185840707964"
+                    Point2="-28.5333333333333,24.3185840707964"
+                    Point3="-28.5333333333333,28.3185840707964" />
+                  <mssgle:LineSegment
+                    End="-28.5333333333333,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-31.5896549479167,29.3185840707964,34.6459765625,11.384765625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

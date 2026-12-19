@@ -1,0 +1,3274 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/19/2026 4:30:12 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="3SH-LAPTOP"
+  DTS:CreatorName="3SH-LAPTOP\kouai"
+  DTS:DTSID="{91C6D21F-BF9B-57E3-BFB9-C45C9EA316D0}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="07_Load_Fact_Loans"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{2D3DE34D-20A1-49D8-A0D6-DD2701246E8D}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_Prosper_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{739B6B79-0762-5715-8546-EB049F0E5566}"
+      DTS:ObjectName="CM_Prosper_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=Prosper_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-07_Load_Fact_Loans;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BEAE24C4-2FDE-5243-ABAE-0F409E820F22}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsLoaded">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5CC4CE19-F615-51D4-AE07-37EC5E3D486F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsRead">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{FCCAFB5D-F9EC-5E4D-B3E9-0202E577B7A8}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsRejected">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E7F20D7B-0085-5715-9BE2-9D7DC9E95F2C}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsUnchanged">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT Load Fact_Loans"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{14482DE8-C990-58CF-ADDD-B635B9A3D61A}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT Load Fact_Loans">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT Load Fact_Loans\CNV Convert types"
+              componentClassID="Microsoft.DataConvert"
+              description="Data Conversion"
+              name="CNV Convert types"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input]"
+                  description="Data Conversion Input"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input].Columns[LoanOriginationDate]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LoanOriginationDate"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LoanOriginationDate]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input].Columns[ClosedDate]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ClosedDate"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ClosedDate]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input].Columns[Term]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Term"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[Term]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input].Columns[ListingCategory_numeric]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ListingCategory_numeric"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ListingCategory_numeric]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input].Columns[ProsperRating_Alpha]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ProsperRating_Alpha"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ProsperRating_Alpha]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input].Columns[CreditGrade]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="CreditGrade"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[CreditGrade]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input].Columns[ProsperScore]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ProsperScore"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ProsperScore]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input].Columns[LoanOriginalAmount]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LoanOriginalAmount"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LoanOriginalAmount]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input].Columns[StatedMonthlyIncome]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="StatedMonthlyIncome"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[StatedMonthlyIncome]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input].Columns[BorrowerAPR]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="BorrowerAPR"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[BorrowerAPR]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input].Columns[BorrowerRate]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="BorrowerRate"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[BorrowerRate]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input].Columns[LP_InterestandFees]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LP_InterestandFees"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_InterestandFees]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input].Columns[LP_ServiceFees]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LP_ServiceFees"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_ServiceFees]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input].Columns[LP_CollectionFees]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LP_CollectionFees"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_CollectionFees]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input].Columns[LP_GrossPrincipalLoss]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LP_GrossPrincipalLoss"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_GrossPrincipalLoss]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input].Columns[LP_NetPrincipalLoss]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LP_NetPrincipalLoss"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_NetPrincipalLoss]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input].Columns[LP_CustomerPayments]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LP_CustomerPayments"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_CustomerPayments]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input].Columns[LP_CustomerPrincipalPayments]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LP_CustomerPrincipalPayments"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_CustomerPrincipalPayments]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output]"
+                  description="Data Conversion Output"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[OrigDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[OrigDate]"
+                      name="OrigDate"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LoanOriginationDate]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[ClsDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[ClsDate]"
+                      name="ClsDate"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ClosedDate]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[TermMonths]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[TermMonths]"
+                      name="TermMonths"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[Term]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[LoanPurposeCode]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[LoanPurposeCode]"
+                      name="LoanPurposeCode"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ListingCategory_numeric]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[Rating_dw]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      length="20"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[Rating_dw]"
+                      name="Rating_dw"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ProsperRating_Alpha]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[CreditGrade_dw]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      length="20"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[CreditGrade_dw]"
+                      name="CreditGrade_dw"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[CreditGrade]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[ProsperScore_dw]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[ProsperScore_dw]"
+                      name="ProsperScore_dw"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ProsperScore]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[LoanOriginalAmount_dw]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[LoanOriginalAmount_dw]"
+                      name="LoanOriginalAmount_dw"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LoanOriginalAmount]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[StatedMonthlyIncome_dw]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[StatedMonthlyIncome_dw]"
+                      name="StatedMonthlyIncome_dw"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[StatedMonthlyIncome]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[BorrowerAPR_dw]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[BorrowerAPR_dw]"
+                      name="BorrowerAPR_dw"
+                      precision="12"
+                      scale="6"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[BorrowerAPR]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[BorrowerRate_dw]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[BorrowerRate_dw]"
+                      name="BorrowerRate_dw"
+                      precision="12"
+                      scale="6"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[BorrowerRate]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[InterestAndFees]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[InterestAndFees]"
+                      name="InterestAndFees"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_InterestandFees]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[ServiceFees]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[ServiceFees]"
+                      name="ServiceFees"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_ServiceFees]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[CollectionFees]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[CollectionFees]"
+                      name="CollectionFees"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_CollectionFees]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[GrossPrincipalLoss]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[GrossPrincipalLoss]"
+                      name="GrossPrincipalLoss"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_GrossPrincipalLoss]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[NetPrincipalLoss]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[NetPrincipalLoss]"
+                      name="NetPrincipalLoss"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_NetPrincipalLoss]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[CustomerPayments]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[CustomerPayments]"
+                      name="CustomerPayments"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_CustomerPayments]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[CustomerPrincipalPayments]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="RedirectRow"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[CustomerPrincipalPayments]"
+                      name="CustomerPrincipalPayments"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          name="SourceInputColumnLineageID">#{Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_CustomerPrincipalPayments]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Fact_Loans\DER Reject reason"
+              componentClassID="Microsoft.DerivedColumn"
+              description="Creates new column values by applying expressions to transformation input columns."
+              name="DER Reject reason"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT Load Fact_Loans\DER Reject reason.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Loans\DER Reject reason.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\DER Reject reason.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\DER Reject reason.Outputs[Derived Column Output].Columns[RejectReason]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="200"
+                      lineageId="Package\DFT Load Fact_Loans\DER Reject reason.Outputs[Derived Column Output].Columns[RejectReason]"
+                      name="RejectReason"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          name="Expression">(DT_WSTR,200)"Type conversion failed"</property>
+                        <property
+                          dataType="System.String"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,200)"Type conversion failed"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\DER Reject reason.Outputs[Derived Column Output].Columns[PackageName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\DER Reject reason.Outputs[Derived Column Output].Columns[PackageName]"
+                      name="PackageName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          name="Expression">(DT_WSTR,100)@[System::PackageName]</property>
+                        <property
+                          dataType="System.String"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)@[System::PackageName]</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Loans\DER Reject reason.Outputs[Derived Column Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\DER Reject reason.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\DER Reject reason.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\DER Reject reason.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\DER Reject reason.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\DER Reject reason.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Fact_Loans\DER Unknown members to 0"
+              componentClassID="Microsoft.DerivedColumn"
+              description="Creates new column values by applying expressions to transformation input columns."
+              name="DER Unknown members to 0"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT Load Fact_Loans\DER Unknown members to 0.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DER Unknown members to 0.Inputs[Derived Column Input].Columns[OriginationDateKey]"
+                      cachedDataType="i4"
+                      cachedName="OriginationDateKey"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Origination date.Outputs[Lookup Match Output].Columns[OriginationDateKey]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          name="Expression">REPLACENULL(#{Package\DFT Load Fact_Loans\LKP Origination date.Outputs[Lookup Match Output].Columns[OriginationDateKey]}, 0)</property>
+                        <property
+                          dataType="System.String"
+                          expressionType="Notify"
+                          name="FriendlyExpression">REPLACENULL(OriginationDateKey, 0)</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DER Unknown members to 0.Inputs[Derived Column Input].Columns[ClosedDateKey]"
+                      cachedDataType="i4"
+                      cachedName="ClosedDateKey"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Closed date.Outputs[Lookup Match Output].Columns[ClosedDateKey]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          name="Expression">REPLACENULL(#{Package\DFT Load Fact_Loans\LKP Closed date.Outputs[Lookup Match Output].Columns[ClosedDateKey]}, 0)</property>
+                        <property
+                          dataType="System.String"
+                          expressionType="Notify"
+                          name="FriendlyExpression">REPLACENULL(ClosedDateKey, 0)</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DER Unknown members to 0.Inputs[Derived Column Input].Columns[BorrowerKey]"
+                      cachedDataType="i4"
+                      cachedName="BorrowerKey"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Borrower.Outputs[Lookup Match Output].Columns[BorrowerKey]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          name="Expression">REPLACENULL(#{Package\DFT Load Fact_Loans\LKP Borrower.Outputs[Lookup Match Output].Columns[BorrowerKey]}, 0)</property>
+                        <property
+                          dataType="System.String"
+                          expressionType="Notify"
+                          name="FriendlyExpression">REPLACENULL(BorrowerKey, 0)</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DER Unknown members to 0.Inputs[Derived Column Input].Columns[LocationKey]"
+                      cachedDataType="i4"
+                      cachedName="LocationKey"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Location.Outputs[Lookup Match Output].Columns[LocationKey]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          name="Expression">REPLACENULL(#{Package\DFT Load Fact_Loans\LKP Location.Outputs[Lookup Match Output].Columns[LocationKey]}, 0)</property>
+                        <property
+                          dataType="System.String"
+                          expressionType="Notify"
+                          name="FriendlyExpression">REPLACENULL(LocationKey, 0)</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DER Unknown members to 0.Inputs[Derived Column Input].Columns[LoanTypeKey]"
+                      cachedDataType="i4"
+                      cachedName="LoanTypeKey"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Loan type.Outputs[Lookup Match Output].Columns[LoanTypeKey]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          name="Expression">REPLACENULL(#{Package\DFT Load Fact_Loans\LKP Loan type.Outputs[Lookup Match Output].Columns[LoanTypeKey]}, 0)</property>
+                        <property
+                          dataType="System.String"
+                          expressionType="Notify"
+                          name="FriendlyExpression">REPLACENULL(LoanTypeKey, 0)</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Loans\DER Unknown members to 0.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\DER Unknown members to 0.Inputs[Derived Column Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Loans\DER Unknown members to 0.Outputs[Derived Column Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\DER Unknown members to 0.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\DER Unknown members to 0.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\DER Unknown members to 0.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\DER Unknown members to 0.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\DER Unknown members to 0.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Fact_Loans\DST Etl_Rejects"
+              componentClassID="Microsoft.OLEDBDestination"
+              description="OLE DB Destination"
+              name="DST Etl_Rejects"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowset">[dbo].[Etl_Rejects]</property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Prosper_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Prosper_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input].Columns[ListingKey]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ListingKey"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[ListingKey]"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ListingKey]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input].Columns[RejectReason]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="RejectReason"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[RejectReason]"
+                      lineageId="Package\DFT Load Fact_Loans\DER Reject reason.Outputs[Derived Column Output].Columns[RejectReason]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input].Columns[PackageName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="PackageName"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[PackageName]"
+                      lineageId="Package\DFT Load Fact_Loans\DER Reject reason.Outputs[Derived Column Output].Columns[PackageName]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input].Columns[ErrorCode]"
+                      cachedDataType="i4"
+                      cachedName="ErrorCode"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[ErrorCode]"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Error Output].Columns[ErrorCode]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input].Columns[ErrorColumn]"
+                      cachedDataType="i4"
+                      cachedName="ErrorColumn"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[ErrorColumn]"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Error Output].Columns[ErrorColumn]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[RejectID]"
+                      dataType="i8"
+                      name="RejectID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[RejectedAt]"
+                      dataType="dbTimeStamp2"
+                      name="RejectedAt" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[PackageName]"
+                      dataType="wstr"
+                      length="100"
+                      name="PackageName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[ListingKey]"
+                      dataType="wstr"
+                      length="100"
+                      name="ListingKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[RejectReason]"
+                      dataType="wstr"
+                      length="200"
+                      name="RejectReason" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[ErrorCode]"
+                      dataType="i4"
+                      name="ErrorCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[ErrorColumn]"
+                      dataType="i4"
+                      name="ErrorColumn" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Fact_Loans\DST Fact_Loans"
+              componentClassID="Microsoft.OLEDBDestination"
+              description="OLE DB Destination"
+              name="DST Fact_Loans"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowset">[dbo].[Fact_Loans]</property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Prosper_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Prosper_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[ListingKey]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ListingKey"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[ListingKey]"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ListingKey]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[LoanStatus]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LoanStatus"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[LoanStatus]"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LoanStatus]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[OriginationDateKey]"
+                      cachedDataType="i4"
+                      cachedName="OriginationDateKey"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[OriginationDateKey]"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Origination date.Outputs[Lookup Match Output].Columns[OriginationDateKey]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[ClosedDateKey]"
+                      cachedDataType="i4"
+                      cachedName="ClosedDateKey"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[ClosedDateKey]"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Closed date.Outputs[Lookup Match Output].Columns[ClosedDateKey]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[BorrowerKey]"
+                      cachedDataType="i4"
+                      cachedName="BorrowerKey"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[BorrowerKey]"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Borrower.Outputs[Lookup Match Output].Columns[BorrowerKey]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[LocationKey]"
+                      cachedDataType="i4"
+                      cachedName="LocationKey"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[LocationKey]"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Location.Outputs[Lookup Match Output].Columns[LocationKey]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[LoanTypeKey]"
+                      cachedDataType="i4"
+                      cachedName="LoanTypeKey"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[LoanTypeKey]"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Loan type.Outputs[Lookup Match Output].Columns[LoanTypeKey]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[Rating_dw]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Rating_dw"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[ProsperRating_Alpha]"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[Rating_dw]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[CreditGrade_dw]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="CreditGrade_dw"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[CreditGrade]"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[CreditGrade_dw]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[ProsperScore_dw]"
+                      cachedDataType="numeric"
+                      cachedName="ProsperScore_dw"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[ProsperScore]"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[ProsperScore_dw]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[LoanOriginalAmount_dw]"
+                      cachedDataType="numeric"
+                      cachedName="LoanOriginalAmount_dw"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[LoanOriginalAmount]"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[LoanOriginalAmount_dw]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[StatedMonthlyIncome_dw]"
+                      cachedDataType="numeric"
+                      cachedName="StatedMonthlyIncome_dw"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[StatedMonthlyIncome]"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[StatedMonthlyIncome_dw]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[BorrowerAPR_dw]"
+                      cachedDataType="numeric"
+                      cachedName="BorrowerAPR_dw"
+                      cachedPrecision="12"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[BorrowerAPR]"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[BorrowerAPR_dw]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[BorrowerRate_dw]"
+                      cachedDataType="numeric"
+                      cachedName="BorrowerRate_dw"
+                      cachedPrecision="12"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[BorrowerRate]"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[BorrowerRate_dw]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[InterestAndFees]"
+                      cachedDataType="numeric"
+                      cachedName="InterestAndFees"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[InterestAndFees]"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[InterestAndFees]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[ServiceFees]"
+                      cachedDataType="numeric"
+                      cachedName="ServiceFees"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[ServiceFees]"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[ServiceFees]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[CollectionFees]"
+                      cachedDataType="numeric"
+                      cachedName="CollectionFees"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[CollectionFees]"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[CollectionFees]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[GrossPrincipalLoss]"
+                      cachedDataType="numeric"
+                      cachedName="GrossPrincipalLoss"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[GrossPrincipalLoss]"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[GrossPrincipalLoss]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[NetPrincipalLoss]"
+                      cachedDataType="numeric"
+                      cachedName="NetPrincipalLoss"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[NetPrincipalLoss]"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[NetPrincipalLoss]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[CustomerPayments]"
+                      cachedDataType="numeric"
+                      cachedName="CustomerPayments"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[CustomerPayments]"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[CustomerPayments]" />
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].Columns[CustomerPrincipalPayments]"
+                      cachedDataType="numeric"
+                      cachedName="CustomerPrincipalPayments"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[CustomerPrincipalPayments]"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[CustomerPrincipalPayments]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[FactLoanKey]"
+                      dataType="i8"
+                      name="FactLoanKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[ListingKey]"
+                      dataType="wstr"
+                      length="100"
+                      name="ListingKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[OriginationDateKey]"
+                      dataType="i4"
+                      name="OriginationDateKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[ClosedDateKey]"
+                      dataType="i4"
+                      name="ClosedDateKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[BorrowerKey]"
+                      dataType="i4"
+                      name="BorrowerKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[LocationKey]"
+                      dataType="i4"
+                      name="LocationKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[LoanTypeKey]"
+                      dataType="i4"
+                      name="LoanTypeKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[LoanStatus]"
+                      dataType="wstr"
+                      length="100"
+                      name="LoanStatus" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[ProsperRating_Alpha]"
+                      dataType="wstr"
+                      length="20"
+                      name="ProsperRating_Alpha" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[CreditGrade]"
+                      dataType="wstr"
+                      length="20"
+                      name="CreditGrade" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[ProsperScore]"
+                      dataType="numeric"
+                      name="ProsperScore"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[LoanOriginalAmount]"
+                      dataType="numeric"
+                      name="LoanOriginalAmount"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[StatedMonthlyIncome]"
+                      dataType="numeric"
+                      name="StatedMonthlyIncome"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[BorrowerAPR]"
+                      dataType="numeric"
+                      name="BorrowerAPR"
+                      precision="12"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[BorrowerRate]"
+                      dataType="numeric"
+                      name="BorrowerRate"
+                      precision="12"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[InterestAndFees]"
+                      dataType="numeric"
+                      name="InterestAndFees"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[ServiceFees]"
+                      dataType="numeric"
+                      name="ServiceFees"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[CollectionFees]"
+                      dataType="numeric"
+                      name="CollectionFees"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[GrossPrincipalLoss]"
+                      dataType="numeric"
+                      name="GrossPrincipalLoss"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[NetPrincipalLoss]"
+                      dataType="numeric"
+                      name="NetPrincipalLoss"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[CustomerPayments]"
+                      dataType="numeric"
+                      name="CustomerPayments"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input].ExternalColumns[CustomerPrincipalPayments]"
+                      dataType="numeric"
+                      name="CustomerPrincipalPayments"
+                      precision="18"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\DST Fact_Loans.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\DST Fact_Loans.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\DST Fact_Loans.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Fact_Loans\LKP Borrower"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Looks up values in a reference dataset by using exact matching."
+              name="LKP Borrower"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT BorrowerKey, MemberKey FROM dbo.Dim_Borrower;</property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommandParam"></property>
+                <property
+                  dataType="System.Int32"
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="BorrowerKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="MemberKey" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  dataType="System.String"
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Fact_Loans\LKP Borrower.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Prosper_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Prosper_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Fact_Loans\LKP Borrower.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Borrower.Inputs[Lookup Input].Columns[MemberKey]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="MemberKey"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[MemberKey]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="JoinToReferenceColumn">MemberKey</property>
+                        <property
+                          dataType="System.Null"
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Loans\LKP Borrower.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\LKP Borrower.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Borrower.Outputs[Lookup Match Output].Columns[BorrowerKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Borrower.Outputs[Lookup Match Output].Columns[BorrowerKey]"
+                      name="BorrowerKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="CopyFromReferenceColumn">BorrowerKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Loans\LKP Borrower.Outputs[Lookup No Match Output]"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\LKP Borrower.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Loans\LKP Borrower.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\LKP Borrower.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Borrower.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Borrower.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Borrower.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Borrower.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Fact_Loans\LKP Closed date"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Looks up values in a reference dataset by using exact matching."
+              name="LKP Closed date"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT DateKey, FullDate FROM dbo.Dim_Date;</property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommandParam"></property>
+                <property
+                  dataType="System.Int32"
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DateKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FullDate" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  dataType="System.String"
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Fact_Loans\LKP Closed date.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Prosper_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Prosper_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Fact_Loans\LKP Closed date.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Closed date.Inputs[Lookup Input].Columns[ClsDate]"
+                      cachedDataType="dbDate"
+                      cachedName="ClsDate"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[ClsDate]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="JoinToReferenceColumn">FullDate</property>
+                        <property
+                          dataType="System.Null"
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Loans\LKP Closed date.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\LKP Closed date.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Closed date.Outputs[Lookup Match Output].Columns[ClosedDateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Closed date.Outputs[Lookup Match Output].Columns[ClosedDateKey]"
+                      name="ClosedDateKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="CopyFromReferenceColumn">DateKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Loans\LKP Closed date.Outputs[Lookup No Match Output]"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\LKP Closed date.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Loans\LKP Closed date.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\LKP Closed date.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Closed date.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Closed date.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Closed date.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Closed date.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Fact_Loans\LKP Loan type"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Looks up values in a reference dataset by using exact matching."
+              name="LKP Loan type"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT LoanTypeKey, TermMonths, LoanPurposeCode FROM dbo.Dim_LoanType;</property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommandParam"></property>
+                <property
+                  dataType="System.Int32"
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="LoanTypeKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="TermMonths" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="LoanPurposeCode" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  dataType="System.String"
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Fact_Loans\LKP Loan type.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Prosper_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Prosper_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Fact_Loans\LKP Loan type.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Loan type.Inputs[Lookup Input].Columns[TermMonths]"
+                      cachedDataType="i4"
+                      cachedName="TermMonths"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[TermMonths]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="JoinToReferenceColumn">TermMonths</property>
+                        <property
+                          dataType="System.Null"
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Loan type.Inputs[Lookup Input].Columns[LoanPurposeCode]"
+                      cachedDataType="i4"
+                      cachedName="LoanPurposeCode"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[LoanPurposeCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="JoinToReferenceColumn">LoanPurposeCode</property>
+                        <property
+                          dataType="System.Null"
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Loans\LKP Loan type.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\LKP Loan type.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Loan type.Outputs[Lookup Match Output].Columns[LoanTypeKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Loan type.Outputs[Lookup Match Output].Columns[LoanTypeKey]"
+                      name="LoanTypeKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="CopyFromReferenceColumn">LoanTypeKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Loans\LKP Loan type.Outputs[Lookup No Match Output]"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\LKP Loan type.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Loans\LKP Loan type.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\LKP Loan type.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Loan type.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Loan type.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Loan type.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Loan type.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Fact_Loans\LKP Location"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Looks up values in a reference dataset by using exact matching."
+              name="LKP Location"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT LocationKey, CAST(StateLabel AS NVARCHAR(100)) AS StateLabel FROM dbo.Dim_Location;</property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommandParam"></property>
+                <property
+                  dataType="System.Int32"
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="LocationKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="StateLabel" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  dataType="System.String"
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Fact_Loans\LKP Location.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Prosper_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Prosper_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Fact_Loans\LKP Location.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Location.Inputs[Lookup Input].Columns[BorrowerState]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="BorrowerState"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[BorrowerState]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="JoinToReferenceColumn">StateLabel</property>
+                        <property
+                          dataType="System.Null"
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Loans\LKP Location.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\LKP Location.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Location.Outputs[Lookup Match Output].Columns[LocationKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Location.Outputs[Lookup Match Output].Columns[LocationKey]"
+                      name="LocationKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="CopyFromReferenceColumn">LocationKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Loans\LKP Location.Outputs[Lookup No Match Output]"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\LKP Location.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Loans\LKP Location.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\LKP Location.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Location.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Location.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Location.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Location.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Fact_Loans\LKP Origination date"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Looks up values in a reference dataset by using exact matching."
+              name="LKP Origination date"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT DateKey, FullDate FROM dbo.Dim_Date;</property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommandParam"></property>
+                <property
+                  dataType="System.Int32"
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DateKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FullDate" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  dataType="System.String"
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Fact_Loans\LKP Origination date.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Prosper_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Prosper_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Fact_Loans\LKP Origination date.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Origination date.Inputs[Lookup Input].Columns[OrigDate]"
+                      cachedDataType="dbDate"
+                      cachedName="OrigDate"
+                      lineageId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output].Columns[OrigDate]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="JoinToReferenceColumn">FullDate</property>
+                        <property
+                          dataType="System.Null"
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Loans\LKP Origination date.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\LKP Origination date.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Origination date.Outputs[Lookup Match Output].Columns[OriginationDateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Origination date.Outputs[Lookup Match Output].Columns[OriginationDateKey]"
+                      name="OriginationDateKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          name="CopyFromReferenceColumn">DateKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Loans\LKP Origination date.Outputs[Lookup No Match Output]"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\LKP Origination date.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Loans\LKP Origination date.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT Load Fact_Loans\LKP Origination date.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Origination date.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Origination date.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\LKP Origination date.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\LKP Origination date.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Fact_Loans\RC Rows loaded"
+              componentClassID="Microsoft.RowCount"
+              description="Counts rows as they pass through a data flow."
+              name="RC Rows loaded">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="VariableName">User::RowsLoaded</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Fact_Loans\RC Rows loaded.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Loans\RC Rows loaded.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT Load Fact_Loans\RC Rows loaded.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Fact_Loans\RC Rows read"
+              componentClassID="Microsoft.RowCount"
+              description="Counts rows as they pass through a data flow."
+              name="RC Rows read">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="VariableName">User::RowsRead</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Fact_Loans\RC Rows read.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Loans\RC Rows read.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT Load Fact_Loans\RC Rows read.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Fact_Loans\RC Rows rejected"
+              componentClassID="Microsoft.RowCount"
+              description="Counts rows as they pass through a data flow."
+              name="RC Rows rejected">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="VariableName">User::RowsRejected</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT Load Fact_Loans\RC Rows rejected.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Loans\RC Rows rejected.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT Load Fact_Loans\RC Rows rejected.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans"
+              componentClassID="Microsoft.OLEDBSource"
+              description="OLE DB Source"
+              name="SRC Stg_ProsperLoans"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT ListingKey, MemberKey, LoanOriginationDate, ClosedDate, Term, LoanStatus, BorrowerAPR, BorrowerRate, ProsperRating_Alpha, CreditGrade, ProsperScore, ListingCategory_numeric, BorrowerState, StatedMonthlyIncome, LoanOriginalAmount, LP_InterestandFees, LP_ServiceFees, LP_CollectionFees, LP_GrossPrincipalLoss, LP_NetPrincipalLoss, LP_CustomerPayments, LP_CustomerPrincipalPayments
+FROM dbo.Stg_ProsperLoans;</property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Prosper_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Prosper_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ListingKey]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[ListingKey]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ListingKey]"
+                      name="ListingKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[MemberKey]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[MemberKey]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[MemberKey]"
+                      name="MemberKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LoanOriginationDate]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LoanOriginationDate]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LoanOriginationDate]"
+                      name="LoanOriginationDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ClosedDate]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[ClosedDate]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ClosedDate]"
+                      name="ClosedDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[Term]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[Term]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[Term]"
+                      name="Term"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LoanStatus]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LoanStatus]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LoanStatus]"
+                      name="LoanStatus"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[BorrowerAPR]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[BorrowerAPR]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[BorrowerAPR]"
+                      name="BorrowerAPR"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[BorrowerRate]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[BorrowerRate]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[BorrowerRate]"
+                      name="BorrowerRate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ProsperRating_Alpha]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[ProsperRating_Alpha]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ProsperRating_Alpha]"
+                      name="ProsperRating_Alpha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[CreditGrade]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[CreditGrade]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[CreditGrade]"
+                      name="CreditGrade"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ProsperScore]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[ProsperScore]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ProsperScore]"
+                      name="ProsperScore"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ListingCategory_numeric]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[ListingCategory_numeric]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[ListingCategory_numeric]"
+                      name="ListingCategory_numeric"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[BorrowerState]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[BorrowerState]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[BorrowerState]"
+                      name="BorrowerState"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[StatedMonthlyIncome]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[StatedMonthlyIncome]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[StatedMonthlyIncome]"
+                      name="StatedMonthlyIncome"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LoanOriginalAmount]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LoanOriginalAmount]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LoanOriginalAmount]"
+                      name="LoanOriginalAmount"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_InterestandFees]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LP_InterestandFees]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_InterestandFees]"
+                      name="LP_InterestandFees"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_ServiceFees]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LP_ServiceFees]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_ServiceFees]"
+                      name="LP_ServiceFees"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_CollectionFees]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LP_CollectionFees]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_CollectionFees]"
+                      name="LP_CollectionFees"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_GrossPrincipalLoss]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LP_GrossPrincipalLoss]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_GrossPrincipalLoss]"
+                      name="LP_GrossPrincipalLoss"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_NetPrincipalLoss]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LP_NetPrincipalLoss]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_NetPrincipalLoss]"
+                      name="LP_NetPrincipalLoss"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_CustomerPayments]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LP_CustomerPayments]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_CustomerPayments]"
+                      name="LP_CustomerPayments"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_CustomerPrincipalPayments]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LP_CustomerPrincipalPayments]"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].Columns[LP_CustomerPrincipalPayments]"
+                      name="LP_CustomerPrincipalPayments"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[ListingKey]"
+                      dataType="wstr"
+                      length="100"
+                      name="ListingKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[MemberKey]"
+                      dataType="wstr"
+                      length="100"
+                      name="MemberKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LoanOriginationDate]"
+                      dataType="wstr"
+                      length="100"
+                      name="LoanOriginationDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[ClosedDate]"
+                      dataType="wstr"
+                      length="100"
+                      name="ClosedDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[Term]"
+                      dataType="wstr"
+                      length="100"
+                      name="Term" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LoanStatus]"
+                      dataType="wstr"
+                      length="100"
+                      name="LoanStatus" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[BorrowerAPR]"
+                      dataType="wstr"
+                      length="100"
+                      name="BorrowerAPR" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[BorrowerRate]"
+                      dataType="wstr"
+                      length="100"
+                      name="BorrowerRate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[ProsperRating_Alpha]"
+                      dataType="wstr"
+                      length="100"
+                      name="ProsperRating_Alpha" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[CreditGrade]"
+                      dataType="wstr"
+                      length="100"
+                      name="CreditGrade" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[ProsperScore]"
+                      dataType="wstr"
+                      length="100"
+                      name="ProsperScore" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[ListingCategory_numeric]"
+                      dataType="wstr"
+                      length="100"
+                      name="ListingCategory_numeric" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[BorrowerState]"
+                      dataType="wstr"
+                      length="100"
+                      name="BorrowerState" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[StatedMonthlyIncome]"
+                      dataType="wstr"
+                      length="100"
+                      name="StatedMonthlyIncome" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LoanOriginalAmount]"
+                      dataType="wstr"
+                      length="100"
+                      name="LoanOriginalAmount" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LP_InterestandFees]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_InterestandFees" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LP_ServiceFees]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_ServiceFees" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LP_CollectionFees]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_CollectionFees" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LP_GrossPrincipalLoss]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_GrossPrincipalLoss" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LP_NetPrincipalLoss]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_NetPrincipalLoss" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LP_CustomerPayments]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_CustomerPayments" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output].ExternalColumns[LP_CustomerPrincipalPayments]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_CustomerPrincipalPayments" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[ListingKey]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[ListingKey]"
+                      name="ListingKey" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[MemberKey]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[MemberKey]"
+                      name="MemberKey" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LoanOriginationDate]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LoanOriginationDate]"
+                      name="LoanOriginationDate" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[ClosedDate]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[ClosedDate]"
+                      name="ClosedDate" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[Term]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[Term]"
+                      name="Term" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LoanStatus]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LoanStatus]"
+                      name="LoanStatus" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[BorrowerAPR]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[BorrowerAPR]"
+                      name="BorrowerAPR" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[BorrowerRate]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[BorrowerRate]"
+                      name="BorrowerRate" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[ProsperRating_Alpha]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[ProsperRating_Alpha]"
+                      name="ProsperRating_Alpha" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[CreditGrade]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[CreditGrade]"
+                      name="CreditGrade" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[ProsperScore]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[ProsperScore]"
+                      name="ProsperScore" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[ListingCategory_numeric]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[ListingCategory_numeric]"
+                      name="ListingCategory_numeric" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[BorrowerState]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[BorrowerState]"
+                      name="BorrowerState" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[StatedMonthlyIncome]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[StatedMonthlyIncome]"
+                      name="StatedMonthlyIncome" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LoanOriginalAmount]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LoanOriginalAmount]"
+                      name="LoanOriginalAmount" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LP_InterestandFees]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LP_InterestandFees]"
+                      name="LP_InterestandFees" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LP_ServiceFees]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LP_ServiceFees]"
+                      name="LP_ServiceFees" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LP_CollectionFees]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LP_CollectionFees]"
+                      name="LP_CollectionFees" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LP_GrossPrincipalLoss]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LP_GrossPrincipalLoss]"
+                      name="LP_GrossPrincipalLoss" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LP_NetPrincipalLoss]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LP_NetPrincipalLoss]"
+                      name="LP_NetPrincipalLoss" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LP_CustomerPayments]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LP_CustomerPayments]"
+                      name="LP_CustomerPayments" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LP_CustomerPrincipalPayments]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[LP_CustomerPrincipalPayments]"
+                      name="LP_CustomerPrincipalPayments" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT Load Fact_Loans.Paths[Data Conversion Error Output]"
+              endId="Package\DFT Load Fact_Loans\DER Reject reason.Inputs[Derived Column Input]"
+              name="Data Conversion Error Output"
+              startId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Error Output]" />
+            <path
+              refId="Package\DFT Load Fact_Loans.Paths[Data Conversion Output]"
+              endId="Package\DFT Load Fact_Loans\LKP Origination date.Inputs[Lookup Input]"
+              name="Data Conversion Output"
+              startId="Package\DFT Load Fact_Loans\CNV Convert types.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\DFT Load Fact_Loans.Paths[Derived Column Output]"
+              endId="Package\DFT Load Fact_Loans\RC Rows loaded.Inputs[Row Count Input 1]"
+              name="Derived Column Output"
+              startId="Package\DFT Load Fact_Loans\DER Unknown members to 0.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT Load Fact_Loans.Paths[Derived Column Output 2]"
+              endId="Package\DFT Load Fact_Loans\RC Rows rejected.Inputs[Row Count Input 1]"
+              name="Derived Column Output 2"
+              startId="Package\DFT Load Fact_Loans\DER Reject reason.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT Load Fact_Loans.Paths[Lookup Match Output]"
+              endId="Package\DFT Load Fact_Loans\LKP Closed date.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT Load Fact_Loans\LKP Origination date.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT Load Fact_Loans.Paths[Lookup Match Output 2]"
+              endId="Package\DFT Load Fact_Loans\LKP Borrower.Inputs[Lookup Input]"
+              name="Lookup Match Output 2"
+              startId="Package\DFT Load Fact_Loans\LKP Closed date.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT Load Fact_Loans.Paths[Lookup Match Output 3]"
+              endId="Package\DFT Load Fact_Loans\LKP Location.Inputs[Lookup Input]"
+              name="Lookup Match Output 3"
+              startId="Package\DFT Load Fact_Loans\LKP Borrower.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT Load Fact_Loans.Paths[Lookup Match Output 4]"
+              endId="Package\DFT Load Fact_Loans\LKP Loan type.Inputs[Lookup Input]"
+              name="Lookup Match Output 4"
+              startId="Package\DFT Load Fact_Loans\LKP Location.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT Load Fact_Loans.Paths[Lookup Match Output 5]"
+              endId="Package\DFT Load Fact_Loans\DER Unknown members to 0.Inputs[Derived Column Input]"
+              name="Lookup Match Output 5"
+              startId="Package\DFT Load Fact_Loans\LKP Loan type.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT Load Fact_Loans.Paths[OLE DB Source Output]"
+              endId="Package\DFT Load Fact_Loans\RC Rows read.Inputs[Row Count Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT Load Fact_Loans.Paths[Row Count Output 1]"
+              endId="Package\DFT Load Fact_Loans\CNV Convert types.Inputs[Data Conversion Input]"
+              name="Row Count Output 1"
+              startId="Package\DFT Load Fact_Loans\RC Rows read.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\DFT Load Fact_Loans.Paths[Row Count Output 1 2]"
+              endId="Package\DFT Load Fact_Loans\DST Fact_Loans.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1 2"
+              startId="Package\DFT Load Fact_Loans\RC Rows loaded.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\DFT Load Fact_Loans.Paths[Row Count Output 1 3]"
+              endId="Package\DFT Load Fact_Loans\DST Etl_Rejects.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1 3"
+              startId="Package\DFT Load Fact_Loans\RC Rows rejected.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log row counts"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{495D4792-441E-5ECC-910E-728BD90FAA57}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log row counts"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{739B6B79-0762-5715-8546-EB049F0E5566}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_LogEtlRun ?, ?, ?, ?, ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::RowsRead"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::RowsLoaded"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::RowsRejected"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="User::RowsUnchanged"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate Fact_Loans"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{1FABBEDD-E507-5059-87C6-A262BBEC83D7}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate Fact_Loans"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{739B6B79-0762-5715-8546-EB049F0E5566}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.Fact_Loans;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{F8C63F13-B82B-5CAC-8E85-1A771403019B}"
+      DTS:From="Package\Truncate Fact_Loans"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DFT Load Fact_Loans" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{2E4B6DD7-3B60-5057-A209-9839B01466E6}"
+      DTS:From="Package\DFT Load Fact_Loans"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Log row counts" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="181.6,41.6"
+          Id="Package\DFT Load Fact_Loans"
+          TopLeft="5.50000000000003,107.1" />
+        <NodeLayout
+          Size="148.8,41.6"
+          Id="Package\Log row counts"
+          TopLeft="21.9,208.7" />
+        <NodeLayout
+          Size="176.8,41.6"
+          Id="Package\Truncate Fact_Loans"
+          TopLeft="7.90000000000001,5.49999999999995" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="96.3,47.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="96.3,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT Load Fact_Loans">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="212.8,41.6"
+          Id="Package\DFT Load Fact_Loans\DER Unknown members to 0"
+          TopLeft="213.7,818.299999999999" />
+        <NodeLayout
+          Size="143.2,41.6"
+          Id="Package\DFT Load Fact_Loans\LKP Borrower"
+          TopLeft="248.5,513.5" />
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\DFT Load Fact_Loans\DST Etl_Rejects"
+          TopLeft="11.9000000000001,513.5" />
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\DFT Load Fact_Loans\DST Fact_Loans"
+          TopLeft="242.1,1021.5" />
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\DFT Load Fact_Loans\RC Rows rejected"
+          TopLeft="7.90000000000005,411.9" />
+        <NodeLayout
+          Size="140,41.6"
+          Id="Package\DFT Load Fact_Loans\LKP Location"
+          TopLeft="250.1,615.099999999999" />
+        <NodeLayout
+          Size="174.4,41.6"
+          Id="Package\DFT Load Fact_Loans\LKP Origination date"
+          TopLeft="232.9,310.3" />
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\DFT Load Fact_Loans\RC Rows loaded"
+          TopLeft="242.1,919.899999999999" />
+        <NodeLayout
+          Size="167.2,41.6"
+          Id="Package\DFT Load Fact_Loans\CNV Convert types"
+          TopLeft="236.5,208.7" />
+        <NodeLayout
+          Size="145.6,41.6"
+          Id="Package\DFT Load Fact_Loans\RC Rows read"
+          TopLeft="247.3,107.1" />
+        <NodeLayout
+          Size="167.2,41.6"
+          Id="Package\DFT Load Fact_Loans\DER Reject reason"
+          TopLeft="5.50000000000006,310.3" />
+        <NodeLayout
+          Size="146.4,41.6"
+          Id="Package\DFT Load Fact_Loans\LKP Loan type"
+          TopLeft="246.9,716.699999999999" />
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\DFT Load Fact_Loans\LKP Closed date"
+          TopLeft="242.1,411.9" />
+        <NodeLayout
+          Size="189.6,41.6"
+          Id="Package\DFT Load Fact_Loans\SRC Stg_ProsperLoans"
+          TopLeft="225.3,5.49999999999995" />
+        <EdgeLayout
+          Id="Package\DFT Load Fact_Loans.Paths[Row Count Output 1 3]"
+          TopLeft="89.1000000000001,453.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Fact_Loans.Paths[Derived Column Output 2]"
+          TopLeft="89.1000000000001,351.9">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Fact_Loans.Paths[Data Conversion Error Output]"
+          TopLeft="293.566666666667,250.3">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-204.466666666667,59.9999999999999"
+              Start="0,0"
+              End="-204.466666666667,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.3412322274881" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.3412322274881"
+                    Point2="0,24.3412322274881"
+                    Point3="-4,24.3412322274881" />
+                  <mssgle:LineSegment
+                    End="-200.466666666667,24.3412322274881" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-200.466666666667,24.3412322274881"
+                    Point2="-204.466666666667,24.3412322274881"
+                    Point3="-204.466666666667,28.3412322274881" />
+                  <mssgle:LineSegment
+                    End="-204.466666666667,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-168.319720052083,29.3412322274881,132.1727734375,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Fact_Loans.Paths[Row Count Output 1 2]"
+          TopLeft="320.1,961.499999999999">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Fact_Loans.Paths[Derived Column Output]"
+          TopLeft="320.1,859.899999999999">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Fact_Loans.Paths[Lookup Match Output 5]"
+          TopLeft="320.1,758.299999999999">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,20.4453125,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Fact_Loans.Paths[Lookup Match Output 4]"
+          TopLeft="320.1,656.699999999999">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,20.4453124999999,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Fact_Loans.Paths[Lookup Match Output 3]"
+          TopLeft="320.1,555.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,20.4453124999999,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Fact_Loans.Paths[Lookup Match Output 2]"
+          TopLeft="320.1,453.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,20.4453125,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Fact_Loans.Paths[Lookup Match Output]"
+          TopLeft="320.1,351.9">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,20.4453124999999,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Fact_Loans.Paths[Data Conversion Output]"
+          TopLeft="346.633333333333,250.3">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-26.5333333333333,59.9999999999999"
+              Start="0,0"
+              End="-26.5333333333333,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.3412322274881" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.3412322274881"
+                    Point2="0,24.3412322274881"
+                    Point3="-4,24.3412322274881" />
+                  <mssgle:LineSegment
+                    End="-22.5333333333333,24.3412322274881" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-22.5333333333333,24.3412322274881"
+                    Point2="-26.5333333333333,24.3412322274881"
+                    Point3="-26.5333333333333,28.3412322274881" />
+                  <mssgle:LineSegment
+                    End="-26.5333333333333,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Fact_Loans.Paths[Row Count Output 1]"
+          TopLeft="320.1,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Load Fact_Loans.Paths[OLE DB Source Output]"
+          TopLeft="320.1,47.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

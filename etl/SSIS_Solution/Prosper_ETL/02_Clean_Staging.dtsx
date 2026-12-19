@@ -1,0 +1,2190 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/19/2026 4:30:12 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="3SH-LAPTOP"
+  DTS:CreatorName="3SH-LAPTOP\kouai"
+  DTS:DTSID="{0ED31E52-D033-579E-81CA-B62D5DDD9660}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="02_Clean_Staging"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{AC98E416-9DF8-4EFF-8A9F-15DD46306DF9}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_Prosper_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{3784CA66-5ABD-50AE-B7A6-5D39B7914862}"
+      DTS:ObjectName="CM_Prosper_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=Prosper_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-02_Clean_Staging;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{495C8693-62D4-5E5F-B8AC-51854698770E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsLoaded">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A12E584A-4C41-5599-ABE0-A52BFDDB6CB8}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsRead">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{AAEA69F9-0F94-5AC2-8EF8-3FC0A8884615}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsRejected">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D9B2468B-A416-5641-BB43-70BD3E142136}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsUnchanged">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT Clean staging"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{E2521A05-44ED-5D2C-86CF-F6B85A02327D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT Clean staging">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT Clean staging\CSPL Valid or reject"
+              componentClassID="Microsoft.ConditionalSplit"
+              description="Conditional Split"
+              name="CSPL Valid or reject"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT Clean staging\CSPL Valid or reject.Inputs[Conditional Split Input]"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Clean staging\CSPL Valid or reject.Inputs[Conditional Split Input].Columns[ListingKey]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ListingKey"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ListingKey]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\CSPL Valid or reject.Inputs[Conditional Split Input].Columns[DupRank]"
+                      cachedDataType="i4"
+                      cachedName="DupRank"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[DupRank]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\CSPL Valid or reject.Inputs[Conditional Split Input].Columns[IsValidAmount]"
+                      cachedDataType="i4"
+                      cachedName="IsValidAmount"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IsValidAmount]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\CSPL Valid or reject.Inputs[Conditional Split Input].Columns[IsValidOrigDate]"
+                      cachedDataType="i4"
+                      cachedName="IsValidOrigDate"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IsValidOrigDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Clean staging\CSPL Valid or reject.Outputs[Rejected]"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Rejected"
+                  synchronousInputId="Package\DFT Clean staging\CSPL Valid or reject.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      name="EvaluationOrder">0</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      name="Expression">ISNULL(#{Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ListingKey]}) || #{Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[DupRank]} &gt; 1 || #{Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IsValidAmount]} == 0 || #{Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IsValidOrigDate]} == 0</property>
+                    <property
+                      dataType="System.String"
+                      expressionType="Notify"
+                      name="FriendlyExpression">ISNULL(ListingKey) || DupRank &gt; 1 || IsValidAmount == 0 || IsValidOrigDate == 0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Clean staging\CSPL Valid or reject.Outputs[Valid]"
+                  exclusionGroup="1"
+                  name="Valid"
+                  synchronousInputId="Package\DFT Clean staging\CSPL Valid or reject.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Clean staging\CSPL Valid or reject.Outputs[Conditional Split Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\DFT Clean staging\CSPL Valid or reject.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Clean staging\CSPL Valid or reject.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Clean staging\CSPL Valid or reject.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\CSPL Valid or reject.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Clean staging\CSPL Valid or reject.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Clean staging\DER Reject reason"
+              componentClassID="Microsoft.DerivedColumn"
+              description="Creates new column values by applying expressions to transformation input columns."
+              name="DER Reject reason"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT Clean staging\DER Reject reason.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DER Reject reason.Inputs[Derived Column Input].Columns[ListingKey]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ListingKey"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ListingKey]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DER Reject reason.Inputs[Derived Column Input].Columns[DupRank]"
+                      cachedDataType="i4"
+                      cachedName="DupRank"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[DupRank]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DER Reject reason.Inputs[Derived Column Input].Columns[IsValidAmount]"
+                      cachedDataType="i4"
+                      cachedName="IsValidAmount"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IsValidAmount]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Clean staging\DER Reject reason.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT Clean staging\DER Reject reason.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Clean staging\DER Reject reason.Outputs[Derived Column Output].Columns[RejectReason]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="200"
+                      lineageId="Package\DFT Clean staging\DER Reject reason.Outputs[Derived Column Output].Columns[RejectReason]"
+                      name="RejectReason"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          name="Expression">(DT_WSTR,200)(ISNULL(#{Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ListingKey]}) ? "Missing ListingKey" : #{Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[DupRank]} &gt; 1 ? "Duplicate ListingKey" : #{Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IsValidAmount]} == 0 ? "Invalid or missing loan amount" : "Invalid or missing origination date")</property>
+                        <property
+                          dataType="System.String"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,200)(ISNULL(ListingKey) ? "Missing ListingKey" : DupRank &gt; 1 ? "Duplicate ListingKey" : IsValidAmount == 0 ? "Invalid or missing loan amount" : "Invalid or missing origination date")</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Clean staging\DER Reject reason.Outputs[Derived Column Output].Columns[PackageName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\DER Reject reason.Outputs[Derived Column Output].Columns[PackageName]"
+                      name="PackageName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          name="Expression">(DT_WSTR,100)@[System::PackageName]</property>
+                        <property
+                          dataType="System.String"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)@[System::PackageName]</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Clean staging\DER Reject reason.Outputs[Derived Column Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT Clean staging\DER Reject reason.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Clean staging\DER Reject reason.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Clean staging\DER Reject reason.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\DER Reject reason.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Clean staging\DER Reject reason.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Clean staging\DER Standardise labels"
+              componentClassID="Microsoft.DerivedColumn"
+              description="Creates new column values by applying expressions to transformation input columns."
+              name="DER Standardise labels"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT Clean staging\DER Standardise labels.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DER Standardise labels.Inputs[Derived Column Input].Columns[EmploymentStatus]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="EmploymentStatus"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[EmploymentStatus]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          name="Expression">(DT_WSTR,100)((ISNULL(#{Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[EmploymentStatus]}) || #{Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[EmploymentStatus]} == "Not available") ? "Unknown" : #{Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[EmploymentStatus]})</property>
+                        <property
+                          dataType="System.String"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)((ISNULL(EmploymentStatus) || EmploymentStatus == "Not available") ? "Unknown" : EmploymentStatus)</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DER Standardise labels.Inputs[Derived Column Input].Columns[IncomeRange]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="IncomeRange"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IncomeRange]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          name="Expression">(DT_WSTR,100)((ISNULL(#{Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IncomeRange]}) || #{Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IncomeRange]} == "Not displayed") ? "Unknown" : #{Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IncomeRange]})</property>
+                        <property
+                          dataType="System.String"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)((ISNULL(IncomeRange) || IncomeRange == "Not displayed") ? "Unknown" : IncomeRange)</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DER Standardise labels.Inputs[Derived Column Input].Columns[Occupation]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Occupation"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[Occupation]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          name="Expression">(DT_WSTR,100)(ISNULL(#{Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[Occupation]}) ? "Unknown" : #{Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[Occupation]})</property>
+                        <property
+                          dataType="System.String"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)(ISNULL(Occupation) ? "Unknown" : Occupation)</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DER Standardise labels.Inputs[Derived Column Input].Columns[IsBorrowerHomeowner]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="IsBorrowerHomeowner"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IsBorrowerHomeowner]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          name="Expression">(DT_WSTR,100)(ISNULL(#{Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IsBorrowerHomeowner]}) ? "Unknown" : UPPER(#{Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IsBorrowerHomeowner]}) == "TRUE" ? "Homeowner" : UPPER(#{Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IsBorrowerHomeowner]}) == "FALSE" ? "Non-homeowner" : "Unknown")</property>
+                        <property
+                          dataType="System.String"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)(ISNULL(IsBorrowerHomeowner) ? "Unknown" : UPPER(IsBorrowerHomeowner) == "TRUE" ? "Homeowner" : UPPER(IsBorrowerHomeowner) == "FALSE" ? "Non-homeowner" : "Unknown")</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Clean staging\DER Standardise labels.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT Clean staging\DER Standardise labels.Inputs[Derived Column Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Clean staging\DER Standardise labels.Outputs[Derived Column Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT Clean staging\DER Standardise labels.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Clean staging\DER Standardise labels.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Clean staging\DER Standardise labels.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\DER Standardise labels.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Clean staging\DER Standardise labels.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Clean staging\DST Etl_Rejects"
+              componentClassID="Microsoft.OLEDBDestination"
+              description="OLE DB Destination"
+              name="DST Etl_Rejects"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowset">[dbo].[Etl_Rejects]</property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Clean staging\DST Etl_Rejects.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Prosper_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Prosper_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Clean staging\DST Etl_Rejects.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Etl_Rejects.Inputs[OLE DB Destination Input].Columns[ListingKey]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ListingKey"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[ListingKey]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ListingKey]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Etl_Rejects.Inputs[OLE DB Destination Input].Columns[RejectReason]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="RejectReason"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[RejectReason]"
+                      lineageId="Package\DFT Clean staging\DER Reject reason.Outputs[Derived Column Output].Columns[RejectReason]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Etl_Rejects.Inputs[OLE DB Destination Input].Columns[PackageName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="PackageName"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[PackageName]"
+                      lineageId="Package\DFT Clean staging\DER Reject reason.Outputs[Derived Column Output].Columns[PackageName]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[RejectID]"
+                      dataType="i8"
+                      name="RejectID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[RejectedAt]"
+                      dataType="dbTimeStamp2"
+                      name="RejectedAt" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[PackageName]"
+                      dataType="wstr"
+                      length="100"
+                      name="PackageName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[ListingKey]"
+                      dataType="wstr"
+                      length="100"
+                      name="ListingKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[RejectReason]"
+                      dataType="wstr"
+                      length="200"
+                      name="RejectReason" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[ErrorCode]"
+                      dataType="i4"
+                      name="ErrorCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Etl_Rejects.Inputs[OLE DB Destination Input].ExternalColumns[ErrorColumn]"
+                      dataType="i4"
+                      name="ErrorColumn" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Clean staging\DST Etl_Rejects.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT Clean staging\DST Etl_Rejects.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Clean staging\DST Etl_Rejects.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Clean staging\DST Etl_Rejects.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\DST Etl_Rejects.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Clean staging\DST Etl_Rejects.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Clean staging\DST Stg_ProsperLoans"
+              componentClassID="Microsoft.OLEDBDestination"
+              description="OLE DB Destination"
+              name="DST Stg_ProsperLoans"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowset">[dbo].[Stg_ProsperLoans]</property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Prosper_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Prosper_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[ListingKey]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ListingKey"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[ListingKey]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ListingKey]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[MemberKey]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="MemberKey"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[MemberKey]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[MemberKey]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[LoanOriginationDate]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LoanOriginationDate"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LoanOriginationDate]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LoanOriginationDate]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[ClosedDate]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ClosedDate"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[ClosedDate]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ClosedDate]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[Term]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Term"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[Term]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[Term]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[LoanStatus]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LoanStatus"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LoanStatus]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LoanStatus]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[BorrowerAPR]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="BorrowerAPR"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[BorrowerAPR]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[BorrowerAPR]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[BorrowerRate]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="BorrowerRate"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[BorrowerRate]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[BorrowerRate]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[ProsperRating_Alpha]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ProsperRating_Alpha"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[ProsperRating_Alpha]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ProsperRating_Alpha]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[CreditGrade]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="CreditGrade"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[CreditGrade]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[CreditGrade]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[ProsperScore]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ProsperScore"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[ProsperScore]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ProsperScore]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[ListingCategory_numeric]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ListingCategory_numeric"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[ListingCategory_numeric]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ListingCategory_numeric]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[BorrowerState]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="BorrowerState"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[BorrowerState]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[BorrowerState]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[Occupation]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Occupation"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[Occupation]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[Occupation]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[EmploymentStatus]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="EmploymentStatus"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[EmploymentStatus]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[EmploymentStatus]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[IsBorrowerHomeowner]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="IsBorrowerHomeowner"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[IsBorrowerHomeowner]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IsBorrowerHomeowner]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[IncomeRange]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="IncomeRange"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[IncomeRange]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IncomeRange]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[StatedMonthlyIncome]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="StatedMonthlyIncome"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[StatedMonthlyIncome]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[StatedMonthlyIncome]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[LoanOriginalAmount]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LoanOriginalAmount"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LoanOriginalAmount]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LoanOriginalAmount]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[LP_InterestandFees]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LP_InterestandFees"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LP_InterestandFees]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_InterestandFees]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[LP_ServiceFees]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LP_ServiceFees"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LP_ServiceFees]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_ServiceFees]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[LP_CollectionFees]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LP_CollectionFees"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LP_CollectionFees]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_CollectionFees]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[LP_GrossPrincipalLoss]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LP_GrossPrincipalLoss"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LP_GrossPrincipalLoss]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_GrossPrincipalLoss]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[LP_NetPrincipalLoss]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LP_NetPrincipalLoss"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LP_NetPrincipalLoss]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_NetPrincipalLoss]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[LP_CustomerPayments]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LP_CustomerPayments"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LP_CustomerPayments]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_CustomerPayments]" />
+                    <inputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].Columns[LP_CustomerPrincipalPayments]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LP_CustomerPrincipalPayments"
+                      externalMetadataColumnId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LP_CustomerPrincipalPayments]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_CustomerPrincipalPayments]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[ListingKey]"
+                      dataType="wstr"
+                      length="100"
+                      name="ListingKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[MemberKey]"
+                      dataType="wstr"
+                      length="100"
+                      name="MemberKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LoanOriginationDate]"
+                      dataType="wstr"
+                      length="100"
+                      name="LoanOriginationDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[ClosedDate]"
+                      dataType="wstr"
+                      length="100"
+                      name="ClosedDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[Term]"
+                      dataType="wstr"
+                      length="100"
+                      name="Term" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LoanStatus]"
+                      dataType="wstr"
+                      length="100"
+                      name="LoanStatus" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[BorrowerAPR]"
+                      dataType="wstr"
+                      length="100"
+                      name="BorrowerAPR" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[BorrowerRate]"
+                      dataType="wstr"
+                      length="100"
+                      name="BorrowerRate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[ProsperRating_Alpha]"
+                      dataType="wstr"
+                      length="100"
+                      name="ProsperRating_Alpha" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[CreditGrade]"
+                      dataType="wstr"
+                      length="100"
+                      name="CreditGrade" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[ProsperScore]"
+                      dataType="wstr"
+                      length="100"
+                      name="ProsperScore" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[ListingCategory_numeric]"
+                      dataType="wstr"
+                      length="100"
+                      name="ListingCategory_numeric" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[BorrowerState]"
+                      dataType="wstr"
+                      length="100"
+                      name="BorrowerState" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[Occupation]"
+                      dataType="wstr"
+                      length="100"
+                      name="Occupation" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[EmploymentStatus]"
+                      dataType="wstr"
+                      length="100"
+                      name="EmploymentStatus" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[IsBorrowerHomeowner]"
+                      dataType="wstr"
+                      length="100"
+                      name="IsBorrowerHomeowner" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[IncomeRange]"
+                      dataType="wstr"
+                      length="100"
+                      name="IncomeRange" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[StatedMonthlyIncome]"
+                      dataType="wstr"
+                      length="100"
+                      name="StatedMonthlyIncome" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LoanOriginalAmount]"
+                      dataType="wstr"
+                      length="100"
+                      name="LoanOriginalAmount" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LP_InterestandFees]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_InterestandFees" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LP_ServiceFees]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_ServiceFees" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LP_CollectionFees]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_CollectionFees" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LP_GrossPrincipalLoss]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_GrossPrincipalLoss" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LP_NetPrincipalLoss]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_NetPrincipalLoss" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LP_CustomerPayments]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_CustomerPayments" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input].ExternalColumns[LP_CustomerPrincipalPayments]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_CustomerPrincipalPayments" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Clean staging\DST Stg_ProsperLoans.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\DST Stg_ProsperLoans.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Clean staging\DST Stg_ProsperLoans.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Clean staging\RC Rows loaded"
+              componentClassID="Microsoft.RowCount"
+              description="Counts rows as they pass through a data flow."
+              name="RC Rows loaded">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="VariableName">User::RowsLoaded</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT Clean staging\RC Rows loaded.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Clean staging\RC Rows loaded.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT Clean staging\RC Rows loaded.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Clean staging\RC Rows read"
+              componentClassID="Microsoft.RowCount"
+              description="Counts rows as they pass through a data flow."
+              name="RC Rows read">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="VariableName">User::RowsRead</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT Clean staging\RC Rows read.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Clean staging\RC Rows read.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT Clean staging\RC Rows read.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Clean staging\RC Rows rejected"
+              componentClassID="Microsoft.RowCount"
+              description="Counts rows as they pass through a data flow."
+              name="RC Rows rejected">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="VariableName">User::RowsRejected</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT Clean staging\RC Rows rejected.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Clean staging\RC Rows rejected.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT Clean staging\RC Rows rejected.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource"
+              componentClassID="Microsoft.OLEDBSource"
+              description="OLE DB Source"
+              name="SRC vw_Etl_CleanSource"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT SourceRowID, ListingKey, MemberKey, LoanOriginationDate, ClosedDate, Term, LoanStatus, BorrowerAPR, BorrowerRate, ProsperRating_Alpha, CreditGrade, ProsperScore, ListingCategory_numeric, BorrowerState, Occupation, EmploymentStatus, IsBorrowerHomeowner, IncomeRange, StatedMonthlyIncome, LoanOriginalAmount, LP_InterestandFees, LP_ServiceFees, LP_CollectionFees, LP_GrossPrincipalLoss, LP_NetPrincipalLoss, LP_CustomerPayments, LP_CustomerPrincipalPayments, DupRank, IsValidAmount, IsValidOrigDate
+FROM dbo.vw_Etl_CleanSource;</property>
+                <property
+                  dataType="System.String"
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Prosper_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Prosper_DW]"
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[SourceRowID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[SourceRowID]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[SourceRowID]"
+                      name="SourceRowID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ListingKey]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[ListingKey]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ListingKey]"
+                      name="ListingKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[MemberKey]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[MemberKey]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[MemberKey]"
+                      name="MemberKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LoanOriginationDate]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LoanOriginationDate]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LoanOriginationDate]"
+                      name="LoanOriginationDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ClosedDate]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[ClosedDate]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ClosedDate]"
+                      name="ClosedDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[Term]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[Term]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[Term]"
+                      name="Term"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LoanStatus]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LoanStatus]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LoanStatus]"
+                      name="LoanStatus"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[BorrowerAPR]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[BorrowerAPR]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[BorrowerAPR]"
+                      name="BorrowerAPR"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[BorrowerRate]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[BorrowerRate]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[BorrowerRate]"
+                      name="BorrowerRate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ProsperRating_Alpha]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[ProsperRating_Alpha]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ProsperRating_Alpha]"
+                      name="ProsperRating_Alpha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[CreditGrade]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[CreditGrade]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[CreditGrade]"
+                      name="CreditGrade"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ProsperScore]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[ProsperScore]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ProsperScore]"
+                      name="ProsperScore"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ListingCategory_numeric]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[ListingCategory_numeric]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[ListingCategory_numeric]"
+                      name="ListingCategory_numeric"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[BorrowerState]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[BorrowerState]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[BorrowerState]"
+                      name="BorrowerState"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[Occupation]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[Occupation]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[Occupation]"
+                      name="Occupation"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[EmploymentStatus]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[EmploymentStatus]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[EmploymentStatus]"
+                      name="EmploymentStatus"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IsBorrowerHomeowner]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[IsBorrowerHomeowner]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IsBorrowerHomeowner]"
+                      name="IsBorrowerHomeowner"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IncomeRange]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[IncomeRange]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IncomeRange]"
+                      name="IncomeRange"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[StatedMonthlyIncome]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[StatedMonthlyIncome]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[StatedMonthlyIncome]"
+                      name="StatedMonthlyIncome"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LoanOriginalAmount]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LoanOriginalAmount]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LoanOriginalAmount]"
+                      name="LoanOriginalAmount"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_InterestandFees]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LP_InterestandFees]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_InterestandFees]"
+                      name="LP_InterestandFees"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_ServiceFees]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LP_ServiceFees]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_ServiceFees]"
+                      name="LP_ServiceFees"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_CollectionFees]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LP_CollectionFees]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_CollectionFees]"
+                      name="LP_CollectionFees"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_GrossPrincipalLoss]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LP_GrossPrincipalLoss]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_GrossPrincipalLoss]"
+                      name="LP_GrossPrincipalLoss"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_NetPrincipalLoss]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LP_NetPrincipalLoss]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_NetPrincipalLoss]"
+                      name="LP_NetPrincipalLoss"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_CustomerPayments]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LP_CustomerPayments]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_CustomerPayments]"
+                      name="LP_CustomerPayments"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_CustomerPrincipalPayments]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LP_CustomerPrincipalPayments]"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[LP_CustomerPrincipalPayments]"
+                      name="LP_CustomerPrincipalPayments"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[DupRank]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[DupRank]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[DupRank]"
+                      name="DupRank"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IsValidAmount]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[IsValidAmount]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IsValidAmount]"
+                      name="IsValidAmount"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IsValidOrigDate]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[IsValidOrigDate]"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].Columns[IsValidOrigDate]"
+                      name="IsValidOrigDate"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[SourceRowID]"
+                      dataType="i8"
+                      name="SourceRowID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[ListingKey]"
+                      dataType="wstr"
+                      length="100"
+                      name="ListingKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[MemberKey]"
+                      dataType="wstr"
+                      length="100"
+                      name="MemberKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LoanOriginationDate]"
+                      dataType="wstr"
+                      length="100"
+                      name="LoanOriginationDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[ClosedDate]"
+                      dataType="wstr"
+                      length="100"
+                      name="ClosedDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[Term]"
+                      dataType="wstr"
+                      length="100"
+                      name="Term" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LoanStatus]"
+                      dataType="wstr"
+                      length="100"
+                      name="LoanStatus" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[BorrowerAPR]"
+                      dataType="wstr"
+                      length="100"
+                      name="BorrowerAPR" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[BorrowerRate]"
+                      dataType="wstr"
+                      length="100"
+                      name="BorrowerRate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[ProsperRating_Alpha]"
+                      dataType="wstr"
+                      length="100"
+                      name="ProsperRating_Alpha" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[CreditGrade]"
+                      dataType="wstr"
+                      length="100"
+                      name="CreditGrade" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[ProsperScore]"
+                      dataType="wstr"
+                      length="100"
+                      name="ProsperScore" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[ListingCategory_numeric]"
+                      dataType="wstr"
+                      length="100"
+                      name="ListingCategory_numeric" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[BorrowerState]"
+                      dataType="wstr"
+                      length="100"
+                      name="BorrowerState" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[Occupation]"
+                      dataType="wstr"
+                      length="100"
+                      name="Occupation" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[EmploymentStatus]"
+                      dataType="wstr"
+                      length="100"
+                      name="EmploymentStatus" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[IsBorrowerHomeowner]"
+                      dataType="wstr"
+                      length="100"
+                      name="IsBorrowerHomeowner" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[IncomeRange]"
+                      dataType="wstr"
+                      length="100"
+                      name="IncomeRange" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[StatedMonthlyIncome]"
+                      dataType="wstr"
+                      length="100"
+                      name="StatedMonthlyIncome" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LoanOriginalAmount]"
+                      dataType="wstr"
+                      length="100"
+                      name="LoanOriginalAmount" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LP_InterestandFees]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_InterestandFees" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LP_ServiceFees]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_ServiceFees" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LP_CollectionFees]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_CollectionFees" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LP_GrossPrincipalLoss]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_GrossPrincipalLoss" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LP_NetPrincipalLoss]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_NetPrincipalLoss" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LP_CustomerPayments]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_CustomerPayments" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[LP_CustomerPrincipalPayments]"
+                      dataType="wstr"
+                      length="100"
+                      name="LP_CustomerPrincipalPayments" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[DupRank]"
+                      dataType="i4"
+                      name="DupRank" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[IsValidAmount]"
+                      dataType="i4"
+                      name="IsValidAmount" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output].ExternalColumns[IsValidOrigDate]"
+                      dataType="i4"
+                      name="IsValidOrigDate" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[SourceRowID]"
+                      dataType="i8"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[SourceRowID]"
+                      name="SourceRowID" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[ListingKey]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[ListingKey]"
+                      name="ListingKey" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[MemberKey]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[MemberKey]"
+                      name="MemberKey" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LoanOriginationDate]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LoanOriginationDate]"
+                      name="LoanOriginationDate" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[ClosedDate]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[ClosedDate]"
+                      name="ClosedDate" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[Term]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[Term]"
+                      name="Term" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LoanStatus]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LoanStatus]"
+                      name="LoanStatus" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[BorrowerAPR]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[BorrowerAPR]"
+                      name="BorrowerAPR" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[BorrowerRate]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[BorrowerRate]"
+                      name="BorrowerRate" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[ProsperRating_Alpha]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[ProsperRating_Alpha]"
+                      name="ProsperRating_Alpha" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[CreditGrade]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[CreditGrade]"
+                      name="CreditGrade" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[ProsperScore]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[ProsperScore]"
+                      name="ProsperScore" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[ListingCategory_numeric]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[ListingCategory_numeric]"
+                      name="ListingCategory_numeric" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[BorrowerState]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[BorrowerState]"
+                      name="BorrowerState" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[Occupation]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[Occupation]"
+                      name="Occupation" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[EmploymentStatus]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[EmploymentStatus]"
+                      name="EmploymentStatus" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[IsBorrowerHomeowner]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[IsBorrowerHomeowner]"
+                      name="IsBorrowerHomeowner" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[IncomeRange]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[IncomeRange]"
+                      name="IncomeRange" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[StatedMonthlyIncome]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[StatedMonthlyIncome]"
+                      name="StatedMonthlyIncome" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LoanOriginalAmount]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LoanOriginalAmount]"
+                      name="LoanOriginalAmount" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LP_InterestandFees]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LP_InterestandFees]"
+                      name="LP_InterestandFees" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LP_ServiceFees]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LP_ServiceFees]"
+                      name="LP_ServiceFees" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LP_CollectionFees]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LP_CollectionFees]"
+                      name="LP_CollectionFees" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LP_GrossPrincipalLoss]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LP_GrossPrincipalLoss]"
+                      name="LP_GrossPrincipalLoss" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LP_NetPrincipalLoss]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LP_NetPrincipalLoss]"
+                      name="LP_NetPrincipalLoss" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LP_CustomerPayments]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LP_CustomerPayments]"
+                      name="LP_CustomerPayments" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LP_CustomerPrincipalPayments]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[LP_CustomerPrincipalPayments]"
+                      name="LP_CustomerPrincipalPayments" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[DupRank]"
+                      dataType="i4"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[DupRank]"
+                      name="DupRank" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[IsValidAmount]"
+                      dataType="i4"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[IsValidAmount]"
+                      name="IsValidAmount" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[IsValidOrigDate]"
+                      dataType="i4"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[IsValidOrigDate]"
+                      name="IsValidOrigDate" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT Clean staging.Paths[Derived Column Output]"
+              endId="Package\DFT Clean staging\RC Rows loaded.Inputs[Row Count Input 1]"
+              name="Derived Column Output"
+              startId="Package\DFT Clean staging\DER Standardise labels.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT Clean staging.Paths[Derived Column Output 2]"
+              endId="Package\DFT Clean staging\RC Rows rejected.Inputs[Row Count Input 1]"
+              name="Derived Column Output 2"
+              startId="Package\DFT Clean staging\DER Reject reason.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT Clean staging.Paths[OLE DB Source Output]"
+              endId="Package\DFT Clean staging\RC Rows read.Inputs[Row Count Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\DFT Clean staging\SRC vw_Etl_CleanSource.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT Clean staging.Paths[Rejected]"
+              endId="Package\DFT Clean staging\DER Reject reason.Inputs[Derived Column Input]"
+              name="Rejected"
+              startId="Package\DFT Clean staging\CSPL Valid or reject.Outputs[Rejected]" />
+            <path
+              refId="Package\DFT Clean staging.Paths[Row Count Output 1]"
+              endId="Package\DFT Clean staging\CSPL Valid or reject.Inputs[Conditional Split Input]"
+              name="Row Count Output 1"
+              startId="Package\DFT Clean staging\RC Rows read.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\DFT Clean staging.Paths[Row Count Output 1 2]"
+              endId="Package\DFT Clean staging\DST Stg_ProsperLoans.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1 2"
+              startId="Package\DFT Clean staging\RC Rows loaded.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\DFT Clean staging.Paths[Row Count Output 1 3]"
+              endId="Package\DFT Clean staging\DST Etl_Rejects.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1 3"
+              startId="Package\DFT Clean staging\RC Rows rejected.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\DFT Clean staging.Paths[Valid]"
+              endId="Package\DFT Clean staging\DER Standardise labels.Inputs[Derived Column Input]"
+              name="Valid"
+              startId="Package\DFT Clean staging\CSPL Valid or reject.Outputs[Valid]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log row counts"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{F95C39A9-AEC2-5AE2-8C5D-3FA8BE1DF481}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log row counts"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{3784CA66-5ABD-50AE-B7A6-5D39B7914862}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_LogEtlRun ?, ?, ?, ?, ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::RowsRead"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::RowsLoaded"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::RowsRejected"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="User::RowsUnchanged"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate clean staging"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{B1710CCF-2A87-5A51-960F-4E9C243FCAE3}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate clean staging"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{3784CA66-5ABD-50AE-B7A6-5D39B7914862}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.Stg_ProsperLoans;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{F7DB18BF-4877-53CB-BD9E-4FC9A1095F8C}"
+      DTS:From="Package\Truncate clean staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DFT Clean staging" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{8B03C434-4F93-5038-AC37-FCEE822083A7}"
+      DTS:From="Package\DFT Clean staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Log row counts" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\DFT Clean staging"
+          TopLeft="14.7,107.1" />
+        <NodeLayout
+          Size="148.8,41.6"
+          Id="Package\Log row counts"
+          TopLeft="22.7,208.7" />
+        <NodeLayout
+          Size="183.2,41.6"
+          Id="Package\Truncate clean staging"
+          TopLeft="5.50000000000001,5.49999999999995" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="97.1,47.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="97.1,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT Clean staging">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\DFT Clean staging\DST Etl_Rejects"
+          TopLeft="11.9000000000001,513.5" />
+        <NodeLayout
+          Size="167.2,41.6"
+          Id="Package\DFT Clean staging\DER Reject reason"
+          TopLeft="5.50000000000006,310.3" />
+        <NodeLayout
+          Size="188,41.6"
+          Id="Package\DFT Clean staging\DST Stg_ProsperLoans"
+          TopLeft="234.1,513.5" />
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\DFT Clean staging\RC Rows rejected"
+          TopLeft="7.90000000000005,411.9" />
+        <NodeLayout
+          Size="172,41.6"
+          Id="Package\DFT Clean staging\CSPL Valid or reject"
+          TopLeft="242.1,208.7" />
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\DFT Clean staging\RC Rows loaded"
+          TopLeft="250.1,411.9" />
+        <NodeLayout
+          Size="188.8,41.6"
+          Id="Package\DFT Clean staging\DER Standardise labels"
+          TopLeft="233.7,310.3" />
+        <NodeLayout
+          Size="145.6,41.6"
+          Id="Package\DFT Clean staging\RC Rows read"
+          TopLeft="255.3,107.1" />
+        <NodeLayout
+          Size="200,41.6"
+          Id="Package\DFT Clean staging\SRC vw_Etl_CleanSource"
+          TopLeft="228.1,5.49999999999995" />
+        <EdgeLayout
+          Id="Package\DFT Clean staging.Paths[Row Count Output 1 3]"
+          TopLeft="89.1000000000001,453.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Clean staging.Paths[Derived Column Output 2]"
+          TopLeft="89.1000000000001,351.9">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Clean staging.Paths[Rejected]"
+          TopLeft="300.766666666667,250.3">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-211.666666666667,59.9999999999999"
+              Start="0,0"
+              End="-211.666666666667,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.331797235023" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.331797235023"
+                    Point2="0,24.331797235023"
+                    Point3="-4,24.331797235023" />
+                  <mssgle:LineSegment
+                    End="-207.666666666667,24.331797235023" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-207.666666666667,24.331797235023"
+                    Point2="-211.666666666667,24.331797235023"
+                    Point3="-211.666666666667,28.331797235023" />
+                  <mssgle:LineSegment
+                    End="-211.666666666667,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-125.276321614583,29.331797235023,38.8859765625,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Clean staging.Paths[Row Count Output 1 2]"
+          TopLeft="328.1,453.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Clean staging.Paths[Derived Column Output]"
+          TopLeft="328.1,351.9">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Clean staging.Paths[Valid]"
+          TopLeft="355.433333333333,250.3">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-27.3333333333333,59.9999999999999"
+              Start="0,0"
+              End="-27.3333333333333,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.331797235023" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.331797235023"
+                    Point2="0,24.331797235023"
+                    Point3="-4,24.331797235023" />
+                  <mssgle:LineSegment
+                    End="-23.3333333333333,24.331797235023" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-23.3333333333333,24.331797235023"
+                    Point2="-27.3333333333333,24.331797235023"
+                    Point3="-27.3333333333333,28.331797235023" />
+                  <mssgle:LineSegment
+                    End="-27.3333333333333,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-25.0178385416667,29.331797235023,22.70234375,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Clean staging.Paths[Row Count Output 1]"
+          TopLeft="328.1,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT Clean staging.Paths[OLE DB Source Output]"
+          TopLeft="328.1,47.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
