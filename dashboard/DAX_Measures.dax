@@ -43,10 +43,10 @@ SWITCH (
 
 // --- Dim_Borrower -----------------------------------------------------
 
-// Sort key for IncomeRange (Sort by column)
-IncomeRangeOrder =
+// Sort key for IncomeBracket (Sort by column)
+IncomeBracketOrder =
 SWITCH (
-    Dim_Borrower[IncomeRange],
+    Dim_Borrower[IncomeBracket],
     "Not employed", 1,
     "$0", 2,
     "$1-24,999", 3,
