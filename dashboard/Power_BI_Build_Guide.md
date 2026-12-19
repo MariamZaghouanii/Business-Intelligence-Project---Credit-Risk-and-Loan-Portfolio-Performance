@@ -54,7 +54,8 @@ Table and column names come from the SSIS handoff. If a name differs in your dat
    delete its `Column1`; the table moves to the top of the Fields list.
 5. Add the **calculated columns** from section 0 of `DAX_Measures.dax`, then:
    - `Fact_Loans[RiskGrade]` → Sort by column `RiskGradeOrder`
-   - `Dim_Borrower[IncomeBracket]` → Sort by column `IncomeBracketOrder`
+   - `Dim_Borrower[Income Range]` (a copy of IncomeBracket) → Sort by column `IncomeBracketOrder`;
+     hide `IncomeBracket`. Sorting IncomeBracket itself gives a circular dependency error.
    - `Dim_LoanType[TermLabel]` → Sort by column `TermMonths`
    - `Dim_Location[MapLocation]` → Data category **Place**; `StateLabel` → Data category **State or Province**
 6. Add the **measures** from sections 1–5 into `_Measures`. Set the formats:
@@ -120,7 +121,7 @@ callout with the matching `… Color` measure (Callout value → Color → fx �
    Visual-level filter **Closed Loans ≥ 100** (small purposes give unstable rates).
    Analytics pane → Constant line = 0.25 labelled "Target 25%".
 3. *Clustered column*: X = `TermLabel`, Y = Default Rate, Tooltip = Closed Loans.
-4. *Matrix (heat map)*: Rows = `Dim_Borrower[IncomeBracket]`, Columns = `Dim_Borrower[EmploymentLabel]`,
+4. *Matrix (heat map)*: Rows = `Dim_Borrower[Income Range]`, Columns = `Dim_Borrower[EmploymentLabel]`,
    Values = Default Rate → Cell elements → Background colour → gradient green (low) → red (high).
 5. *Table*: `RiskGrade`, `LoanPurposeLabel`, Closed Loans, Default Rate, Net Return, Net Return Amount, Purpose Default Rank.
    Filter Closed Loans ≥ 100, sort Net Return ascending, background rules: Net Return < 0 → red.

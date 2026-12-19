@@ -10,6 +10,7 @@ All measures live in the `_Measures` table of `Prosper_Loans.pbix`. Full code is
 | RiskGrade | Fact_Loans | ProsperRating_Alpha (2009+) or, if empty, CreditGrade (pre-2009); "Unrated" when both are empty |
 | RiskGradeOrder | Fact_Loans | Sort key so grades read AA, A, B, C, D, E, HR, NC |
 | StatusGroup | Fact_Loans | Groups LoanStatus into Completed / Defaulted / Open / Cancelled |
+| Income Range | Dim_Borrower | Copy of IncomeBracket, sorted by IncomeBracketOrder, used in visuals |
 | IncomeBracketOrder | Dim_Borrower | Sort key for income ranges, lowest to highest |
 | TermLabel | Dim_LoanType | "12 months", "36 months", "60 months" |
 | MapLocation | Dim_Location | "State, USA" so the map places two-letter codes correctly |

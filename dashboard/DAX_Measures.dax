@@ -46,7 +46,9 @@ SWITCH (
 
 // --- Dim_Borrower -----------------------------------------------------
 
-// Sort key for IncomeBracket (Sort by column)
+// Sort key for income ranges. Sort the COPY [Income Range] by it, not
+// IncomeBracket itself: sorting a column by a calculated column that reads
+// it causes a circular dependency error.
 IncomeBracketOrder =
 SWITCH (
     Dim_Borrower[IncomeBracket],
@@ -59,6 +61,9 @@ SWITCH (
     "$100,000+", 7,
     8
 )
+
+// Copy of IncomeBracket used in visuals; Sort by column > IncomeBracketOrder
+Income Range = Dim_Borrower[IncomeBracket]
 
 // --- Dim_LoanType -----------------------------------------------------
 
