@@ -4,6 +4,7 @@ table Dim_Borrower
 	column BorrowerKey
 		dataType: int64
 		formatString: 0
+		isHidden
 		lineageTag: 23e11fab-0957-41f4-b6d2-059fd22e6115
 		summarizeBy: none
 		sourceColumn: BorrowerKey
@@ -12,6 +13,7 @@ table Dim_Borrower
 
 	column MemberKey
 		dataType: string
+		isHidden
 		lineageTag: 46a5560f-828c-4d8a-ac8a-f8514837a8bd
 		summarizeBy: none
 		sourceColumn: MemberKey

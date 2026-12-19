@@ -4,6 +4,7 @@ table Dim_LoanType
 	column LoanTypeKey
 		dataType: int64
 		formatString: 0
+		isHidden
 		lineageTag: 4958ad72-a189-46b7-8931-6a0ee91e4ee2
 		summarizeBy: none
 		sourceColumn: LoanTypeKey
@@ -22,6 +23,7 @@ table Dim_LoanType
 	column LoanPurposeCode
 		dataType: int64
 		formatString: 0
+		isHidden
 		lineageTag: ae15c9ea-f44d-4a69-b3a4-1d56cdcb7d48
 		summarizeBy: none
 		sourceColumn: LoanPurposeCode

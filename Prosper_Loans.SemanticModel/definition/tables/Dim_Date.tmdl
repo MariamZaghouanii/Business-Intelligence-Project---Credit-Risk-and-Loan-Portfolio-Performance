@@ -5,6 +5,7 @@ table Dim_Date
 	column DateKey
 		dataType: int64
 		formatString: 0
+		isHidden
 		lineageTag: bf3b7719-1611-4910-8afa-de1c0de17146
 		summarizeBy: none
 		sourceColumn: DateKey
@@ -27,7 +28,7 @@ table Dim_Date
 		dataType: int64
 		formatString: 0
 		lineageTag: dbbfa9b6-d65b-4832-b590-4d6852f7ea2d
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: CalendarYear
 
 		annotation SummarizationSetBy = Automatic
@@ -36,7 +37,7 @@ table Dim_Date
 		dataType: int64
 		formatString: 0
 		lineageTag: 85faf911-bc0b-452b-96fb-52fd6f439251
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: QuarterNumber
 
 		annotation SummarizationSetBy = Automatic
@@ -53,13 +54,14 @@ table Dim_Date
 		dataType: int64
 		formatString: 0
 		lineageTag: e3e297b2-8209-4975-8f01-b6b32470fe79
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: MonthNumber
 
 		annotation SummarizationSetBy = Automatic
 
 	column MonthName
 		dataType: string
+		sortByColumn: MonthNumber
 		lineageTag: 735637d8-7f2d-4209-8950-73ca5d371a7e
 		summarizeBy: none
 		sourceColumn: MonthName
@@ -70,7 +72,7 @@ table Dim_Date
 		dataType: int64
 		formatString: 0
 		lineageTag: 26294961-0dbd-41dd-a577-3a6eb1236a9f
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: DayNumber
 
 		annotation SummarizationSetBy = Automatic
@@ -79,13 +81,14 @@ table Dim_Date
 		dataType: int64
 		formatString: 0
 		lineageTag: 7eccee29-4119-4fba-97c8-f61403f3b0fc
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: DayOfWeekNumber
 
 		annotation SummarizationSetBy = Automatic
 
 	column DayOfWeekName
 		dataType: string
+		sortByColumn: DayOfWeekNumber
 		lineageTag: 538ded75-182b-402c-b61a-eac70500b187
 		summarizeBy: none
 		sourceColumn: DayOfWeekName

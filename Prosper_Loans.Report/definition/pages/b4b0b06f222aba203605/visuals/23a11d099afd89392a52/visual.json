@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "23a11d099afd89392a52",
+  "position": {
+    "x": 340,
+    "y": 130,
+    "z": 9,
+    "height": 160,
+    "width": 1556,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Loan Volume"
+                }
+              },
+              "queryRef": "_Measures.Total Loan Volume",
+              "nativeQueryRef": "Total Loan Volume"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Number of Loans"
+                }
+              },
+              "queryRef": "_Measures.Number of Loans",
+              "nativeQueryRef": "Number of Loans"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Average Loan Size"
+                }
+              },
+              "queryRef": "_Measures.Average Loan Size",
+              "nativeQueryRef": "Average Loan Size"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Volume Growth vs Same Period LY"
+                }
+              },
+              "queryRef": "_Measures.Volume Growth vs Same Period LY",
+              "nativeQueryRef": "Volume Growth vs Same Period LY"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

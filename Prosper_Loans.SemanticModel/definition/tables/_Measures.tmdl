@@ -130,10 +130,10 @@ table _Measures
 		lineageTag: d8f03b53-6425-40dc-83b8-ec7c3b8af3f8
 
 	measure 'Volume YTD' = TOTALYTD ( [Total Loan Volume], Dim_Date[FullDate] )
-		formatString: #,0\ "DT";-#,0\ "DT";#,0\ "DT"
+		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: f28b3be0-36bb-458a-a7d9-4b0e1a2f7bb5
 
-		annotation PBI_FormatHint = {"currencyCulture":"fr-TN"}
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	measure 'Closed Loans (by Closing Date)' = CALCULATE ( [Closed Loans], USERELATIONSHIP ( Fact_Loans[ClosedDateKey], Dim_Date[DateKey] ) )
 		formatString: #,0
@@ -156,6 +156,42 @@ table _Measures
 			    & FORMAT ( CALCULATE ( MIN ( Dim_Date[FullDate] ), Fact_Loans ), "mmm yyyy" ) & " – "
 			    & FORMAT ( CALCULATE ( MAX ( Dim_Date[FullDate] ), Fact_Loans ), "mmm yyyy" )
 		lineageTag: b085ae81-e608-46ed-b10e-929c4bce0afe
+
+	measure 'Volume Growth vs Same Period LY' =
+			
+			VAR LastDate  = CALCULATE ( MAX ( Dim_Date[FullDate] ), Fact_Loans )
+			VAR YearStart = DATE ( YEAR ( LastDate ), 1, 1 )
+			VAR CurrentYTD =
+			    CALCULATE ( [Total Loan Volume], REMOVEFILTERS ( Dim_Date ),
+			        DATESBETWEEN ( Dim_Date[FullDate], YearStart, LastDate ) )
+			VAR PriorYTD =
+			    CALCULATE ( [Total Loan Volume], REMOVEFILTERS ( Dim_Date ),
+			        DATESBETWEEN ( Dim_Date[FullDate], EDATE ( YearStart, -12 ), EDATE ( LastDate, -12 ) ) )
+			RETURN
+			    DIVIDE ( CurrentYTD - PriorYTD, PriorYTD )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: bf8eeb60-26be-49b3-9be1-e7846115c50e
+
+	measure 'Default Rate (by Closing Date)' =
+			
+			DIVIDE ( [Defaulted Loans (by Closing Date)], [Closed Loans (by Closing Date)] )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: af3d6f82-5b18-4479-89aa-c185e6dc13e4
+
+	measure 'State Default Rank' =
+			
+			IF ( ISINSCOPE ( Dim_Location[StateLabel] ),
+			    RANKX ( ALLSELECTED ( Dim_Location[StateLabel] ), [Default Rate], , DESC, DENSE ) )
+		formatString: 0
+		lineageTag: d17be50e-d718-460b-9c08-ad80779c4059
+
+	measure 'Segment Title' =
+			
+			"Segment detail – "
+			    & SELECTEDVALUE ( Dim_LoanType[LoanPurposeLabel], "all purposes" ) & " · "
+			    & SELECTEDVALUE ( Fact_Loans[RiskGrade], "all grades" ) & " · "
+			    & SELECTEDVALUE ( Dim_Location[StateLabel], "all states" )
+		lineageTag: 080de40d-ca8f-471c-8c41-c985dbab83e6
 
 	partition _Measures = m
 		mode: import

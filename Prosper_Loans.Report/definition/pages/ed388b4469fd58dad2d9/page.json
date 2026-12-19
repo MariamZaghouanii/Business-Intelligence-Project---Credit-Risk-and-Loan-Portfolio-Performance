@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ed388b4469fd58dad2d9",
+  "displayName": "Segment Detail",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "type": "Drillthrough",
+  "visibility": "HiddenInViewMode",
+  "pageBinding": {
+    "name": "20ffc2b17f0c8569b862",
+    "type": "Drillthrough",
+    "referenceScope": "Default",
+    "parameters": [
+      {
+        "name": "047e64d91c65dd07ceb2",
+        "boundFilter": "1c08c25582be09caa435",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_LoanType"
+              }
+            },
+            "Property": "LoanPurposeLabel"
+          }
+        }
+      },
+      {
+        "name": "dc0f4f1c15873d7119b2",
+        "boundFilter": "9d32e6c70e2a566b14ac",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_Loans"
+              }
+            },
+            "Property": "RiskGrade"
+          }
+        }
+      },
+      {
+        "name": "65d3e22158abee423fde",
+        "boundFilter": "15ff407fdcc3612e7641",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Location"
+              }
+            },
+            "Property": "StateLabel"
+          }
+        }
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1c08c25582be09caa435",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_LoanType"
+              }
+            },
+            "Property": "LoanPurposeLabel"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "9d32e6c70e2a566b14ac",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_Loans"
+              }
+            },
+            "Property": "RiskGrade"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "15ff407fdcc3612e7641",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Location"
+              }
+            },
+            "Property": "StateLabel"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  }
+}
