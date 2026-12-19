@@ -22,12 +22,15 @@ RETURN
     IF ( NewRating <> "", NewRating, IF ( OldRating <> "", OldRating, "Unrated" ) )
 
 // Sort key: select RiskGrade > Column tools > Sort by column > RiskGradeOrder
+// It re-derives the grade from the source columns instead of reading
+// RiskGrade: a sort-by column that depends on the column it sorts causes
+// a circular dependency error.
 RiskGradeOrder =
-SWITCH (
-    Fact_Loans[RiskGrade],
-    "AA", 1, "A", 2, "B", 3, "C", 4, "D", 5, "E", 6, "HR", 7, "NC", 8,
-    9
-)
+VAR NewRating = Fact_Loans[ProsperRating_Alpha]
+VAR OldRating = Fact_Loans[CreditGrade]
+VAR Grade = IF ( NewRating <> "", NewRating, IF ( OldRating <> "", OldRating, "Unrated" ) )
+RETURN
+    SWITCH ( Grade, "AA", 1, "A", 2, "B", 3, "C", 4, "D", 5, "E", 6, "HR", 7, "NC", 8, 9 )
 
 // Status groups agreed in the handoff:
 // Closed = Completed + Defaulted group; Defaulted = Chargedoff + Defaulted;
