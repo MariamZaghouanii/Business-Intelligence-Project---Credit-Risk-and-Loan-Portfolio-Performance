@@ -59,11 +59,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Default Rate"
+                  "Property": "Default Rate (30+ closed)"
                 }
               },
-              "queryRef": "_Measures.Default Rate",
-              "nativeQueryRef": "Default Rate"
+              "queryRef": "_Measures.Default Rate (30+ closed)",
+              "nativeQueryRef": "Default Rate (30+ closed)",
+              "displayName": "Default Rate"
             }
           ]
         }
@@ -85,15 +86,32 @@
                               "Entity": "_Measures"
                             }
                           },
-                          "Property": "Default Rate"
+                          "Property": "Default Rate (30+ closed)"
                         }
                       },
                       "FillRule": {
-                        "linearGradient2": {
+                        "linearGradient3": {
                           "min": {
                             "color": {
                               "Literal": {
                                 "Value": "'#1A9E77'"
+                              }
+                            },
+                            "value": {
+                              "Literal": {
+                                "Value": "0.15D"
+                              }
+                            }
+                          },
+                          "mid": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#F4E3B5'"
+                              }
+                            },
+                            "value": {
+                              "Literal": {
+                                "Value": "0.3D"
                               }
                             }
                           },
@@ -102,12 +120,17 @@
                               "Literal": {
                                 "Value": "'#D64550'"
                               }
+                            },
+                            "value": {
+                              "Literal": {
+                                "Value": "0.45D"
+                              }
                             }
                           },
                           "nullColoringStrategy": {
                             "strategy": {
                               "Literal": {
-                                "Value": "'asZero'"
+                                "Value": "'noColor'"
                               }
                             }
                           }
@@ -127,7 +150,7 @@
                 }
               }
             ],
-            "metadata": "_Measures.Default Rate"
+            "metadata": "_Measures.Default Rate (30+ closed)"
           }
         }
       ]
@@ -146,7 +169,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Default rate by income range and employment status'"
+                  "Value": "'Default rate by income range and employment status (cells with 30+ closed loans)'"
                 }
               }
             },

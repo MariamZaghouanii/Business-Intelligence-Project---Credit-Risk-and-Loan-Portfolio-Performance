@@ -193,6 +193,12 @@ table _Measures
 			    & SELECTEDVALUE ( Dim_Location[StateLabel], "all states" )
 		lineageTag: 080de40d-ca8f-471c-8c41-c985dbab83e6
 
+	measure 'Default Rate (30+ closed)' =
+			
+			IF ( [Closed Loans] >= 30, [Default Rate] )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: fc9ecf12-3dcf-4098-83c5-bce90e30490f
+
 	partition _Measures = m
 		mode: import
 		source =
