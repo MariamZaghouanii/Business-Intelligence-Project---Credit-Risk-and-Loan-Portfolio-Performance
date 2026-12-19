@@ -110,27 +110,27 @@ TOTALYTD ( [Total Loan Volume], Dim_Date[FullDate] )
 // compared with the SAME period of the year before. Needed because 2014
 // only holds Jan–Mar: plain YoY would compare Q1 2014 with all of 2013.
 Volume Growth vs Same Period LY =
-VAR LastDate  = CALCULATE ( MAX ( Dim_Date[FullDate] ), Fact_Loans )
-VAR YearStart = DATE ( YEAR ( LastDate ), 1, 1 )
+VAR MaxDate   = CALCULATE ( MAX ( Dim_Date[FullDate] ), Fact_Loans )
+VAR YearStart = DATE ( YEAR ( MaxDate ), 1, 1 )
 VAR CurrentYTD =
     CALCULATE (
         [Total Loan Volume],
         REMOVEFILTERS ( Dim_Date ),
-        DATESBETWEEN ( Dim_Date[FullDate], YearStart, LastDate )
+        DATESBETWEEN ( Dim_Date[FullDate], YearStart, MaxDate )
     )
 VAR PriorYTD =
     CALCULATE (
         [Total Loan Volume],
         REMOVEFILTERS ( Dim_Date ),
-        DATESBETWEEN ( Dim_Date[FullDate], EDATE ( YearStart, -12 ), EDATE ( LastDate, -12 ) )
+        DATESBETWEEN ( Dim_Date[FullDate], EDATE ( YearStart, -12 ), EDATE ( MaxDate, -12 ) )
     )
 RETURN
     DIVIDE ( CurrentYTD - PriorYTD, PriorYTD )
 
 Growth Label =
-VAR LastDate = CALCULATE ( MAX ( Dim_Date[FullDate] ), Fact_Loans )
+VAR MaxDate = CALCULATE ( MAX ( Dim_Date[FullDate] ), Fact_Loans )
 RETURN
-    "YTD " & FORMAT ( LastDate, "mmm yyyy" ) & " vs same period LY"
+    "YTD " & FORMAT ( MaxDate, "mmm yyyy" ) & " vs same period LY"
 
 
 // ---------------------------------------------------------------------
@@ -296,9 +296,9 @@ IF (
 
 Selected Period =
 VAR FirstDate = CALCULATE ( MIN ( Dim_Date[FullDate] ), Fact_Loans )
-VAR LastDate  = CALCULATE ( MAX ( Dim_Date[FullDate] ), Fact_Loans )
+VAR MaxDate   = CALCULATE ( MAX ( Dim_Date[FullDate] ), Fact_Loans )
 RETURN
-    "Loans originated " & FORMAT ( FirstDate, "mmm yyyy" ) & " – " & FORMAT ( LastDate, "mmm yyyy" )
+    "Loans originated " & FORMAT ( FirstDate, "mmm yyyy" ) & " – " & FORMAT ( MaxDate, "mmm yyyy" )
 
 // Title of the drill-through page
 Segment Title =

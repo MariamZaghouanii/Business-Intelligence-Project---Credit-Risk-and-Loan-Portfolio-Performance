@@ -159,14 +159,14 @@ table _Measures
 
 	measure 'Volume Growth vs Same Period LY' =
 			
-			VAR LastDate  = CALCULATE ( MAX ( Dim_Date[FullDate] ), Fact_Loans )
-			VAR YearStart = DATE ( YEAR ( LastDate ), 1, 1 )
+			VAR MaxDate   = CALCULATE ( MAX ( Dim_Date[FullDate] ), Fact_Loans )
+			VAR YearStart = DATE ( YEAR ( MaxDate ), 1, 1 )
 			VAR CurrentYTD =
 			    CALCULATE ( [Total Loan Volume], REMOVEFILTERS ( Dim_Date ),
-			        DATESBETWEEN ( Dim_Date[FullDate], YearStart, LastDate ) )
+			        DATESBETWEEN ( Dim_Date[FullDate], YearStart, MaxDate ) )
 			VAR PriorYTD =
 			    CALCULATE ( [Total Loan Volume], REMOVEFILTERS ( Dim_Date ),
-			        DATESBETWEEN ( Dim_Date[FullDate], EDATE ( YearStart, -12 ), EDATE ( LastDate, -12 ) ) )
+			        DATESBETWEEN ( Dim_Date[FullDate], EDATE ( YearStart, -12 ), EDATE ( MaxDate, -12 ) ) )
 			RETURN
 			    DIVIDE ( CurrentYTD - PriorYTD, PriorYTD )
 		formatString: 0.0\ %;-0.0\ %;0.0\ %
