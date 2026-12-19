@@ -38,7 +38,7 @@ table Dim_LoanType
 
 		annotation SummarizationSetBy = Automatic
 
-	column TermLabel = FORMAT ( Dim_LoanType[TermMonths], "0" ) & " months"
+	column TermLabel = IF ( Dim_LoanType[TermMonths] > 0, FORMAT ( Dim_LoanType[TermMonths], "0" ) & " months", "Unknown" )
 		lineageTag: 61c6c8fb-952f-4a52-ad1f-a78e9de405df
 		summarizeBy: none
 		sortByColumn: TermMonths

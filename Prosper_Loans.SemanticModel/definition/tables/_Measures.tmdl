@@ -181,7 +181,7 @@ table _Measures
 	measure 'State Default Rank' =
 			
 			IF ( ISINSCOPE ( Dim_Location[StateLabel] ),
-			    RANKX ( ALLSELECTED ( Dim_Location[StateLabel] ), [Default Rate], , DESC, DENSE ) )
+			    RANKX ( ALLSELECTED ( Dim_Location ), [Default Rate], , DESC, DENSE ) )
 		formatString: 0
 		lineageTag: d17be50e-d718-460b-9c08-ad80779c4059
 
