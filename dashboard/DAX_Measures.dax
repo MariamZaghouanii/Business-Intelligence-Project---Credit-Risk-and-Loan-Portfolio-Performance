@@ -1,0 +1,300 @@
+// =====================================================================
+//  Prosper DW – Power BI model: calculated columns and DAX measures
+//  Tables: Fact_Loans, Dim_Date, Dim_Borrower, Dim_Location, Dim_LoanType
+//  Create a blank table named _Measures (Home > Enter data > OK) and put
+//  every MEASURE in it. Calculated columns go in the table named above them.
+//  Paste each block with: Modeling > New measure / New column.
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// 0. CALCULATED COLUMNS
+// ---------------------------------------------------------------------
+
+// --- Fact_Loans -------------------------------------------------------
+
+// Combines the two rating systems: ProsperRating_Alpha (2009 onwards) and
+// CreditGrade (before 2009). Loans with neither are labelled "Unrated".
+RiskGrade =
+VAR NewRating = Fact_Loans[ProsperRating_Alpha]
+VAR OldRating = Fact_Loans[CreditGrade]
+RETURN
+    IF ( NewRating <> "", NewRating, IF ( OldRating <> "", OldRating, "Unrated" ) )
+
+// Sort key: select RiskGrade > Column tools > Sort by column > RiskGradeOrder
+RiskGradeOrder =
+SWITCH (
+    Fact_Loans[RiskGrade],
+    "AA", 1, "A", 2, "B", 3, "C", 4, "D", 5, "E", 6, "HR", 7, "NC", 8,
+    9
+)
+
+// Status groups agreed in the handoff:
+// Closed = Completed + Defaulted group; Defaulted = Chargedoff + Defaulted;
+// Cancelled is out of both; everything else (Current, Past Due, FinalPaymentInProgress) is Open.
+StatusGroup =
+SWITCH (
+    TRUE (),
+    Fact_Loans[LoanStatus] IN { "Chargedoff", "Defaulted" }, "Defaulted",
+    Fact_Loans[LoanStatus] = "Completed", "Completed",
+    Fact_Loans[LoanStatus] = "Cancelled", "Cancelled",
+    "Open"
+)
+
+// --- Dim_Borrower -----------------------------------------------------
+
+// Sort key for IncomeRange (Sort by column)
+IncomeRangeOrder =
+SWITCH (
+    Dim_Borrower[IncomeRange],
+    "Not employed", 1,
+    "$0", 2,
+    "$1-24,999", 3,
+    "$25,000-49,999", 4,
+    "$50,000-74,999", 5,
+    "$75,000-99,999", 6,
+    "$100,000+", 7,
+    8
+)
+
+// --- Dim_LoanType -----------------------------------------------------
+
+// "12 months", "36 months", "60 months"; sort by TermMonths
+TermLabel = FORMAT ( Dim_LoanType[TermMonths], "0" ) & " months"
+
+// --- Dim_Location -----------------------------------------------------
+
+// Unambiguous place name for the map visual (Data category: Place)
+// Two-letter codes alone are ambiguous ("CA", "GA", "IN"...).
+MapLocation = Dim_Location[StateLabel] & ", USA"
+
+
+// ---------------------------------------------------------------------
+// 1. VOLUME  (KPI 1, 2, 3, 10)
+// ---------------------------------------------------------------------
+
+Total Loan Volume =
+SUM ( Fact_Loans[LoanOriginalAmount] )
+
+Number of Loans =
+COUNTROWS ( Fact_Loans )
+
+Average Loan Size =
+DIVIDE ( [Total Loan Volume], [Number of Loans] )
+
+Volume PY =
+CALCULATE ( [Total Loan Volume], SAMEPERIODLASTYEAR ( Dim_Date[FullDate] ) )
+
+// Time intelligence (KPI 10). Shown only when one year is in context
+// (chart axis by year/quarter, or a single year picked in the slicer);
+// with several years selected the result would be meaningless.
+Volume YoY Growth =
+IF (
+    HASONEVALUE ( Dim_Date[CalendarYear] ),
+    VAR PrevYear = [Volume PY]
+    RETURN DIVIDE ( [Total Loan Volume] - PrevYear, PrevYear )
+)
+
+Volume YTD =
+TOTALYTD ( [Total Loan Volume], Dim_Date[FullDate] )
+
+// For the Executive card: growth of the latest year in the selection,
+// compared with the SAME period of the year before. Needed because 2014
+// only holds Jan–Mar: plain YoY would compare Q1 2014 with all of 2013.
+Volume Growth vs Same Period LY =
+VAR LastDate  = CALCULATE ( MAX ( Dim_Date[FullDate] ), Fact_Loans )
+VAR YearStart = DATE ( YEAR ( LastDate ), 1, 1 )
+VAR CurrentYTD =
+    CALCULATE (
+        [Total Loan Volume],
+        REMOVEFILTERS ( Dim_Date ),
+        DATESBETWEEN ( Dim_Date[FullDate], YearStart, LastDate )
+    )
+VAR PriorYTD =
+    CALCULATE (
+        [Total Loan Volume],
+        REMOVEFILTERS ( Dim_Date ),
+        DATESBETWEEN ( Dim_Date[FullDate], EDATE ( YearStart, -12 ), EDATE ( LastDate, -12 ) )
+    )
+RETURN
+    DIVIDE ( CurrentYTD - PriorYTD, PriorYTD )
+
+Growth Label =
+VAR LastDate = CALCULATE ( MAX ( Dim_Date[FullDate] ), Fact_Loans )
+RETURN
+    "YTD " & FORMAT ( LastDate, "mmm yyyy" ) & " vs same period LY"
+
+
+// ---------------------------------------------------------------------
+// 2. RISK  (KPI 4, 6, 7, 9)
+// ---------------------------------------------------------------------
+
+Closed Loans =
+CALCULATE (
+    [Number of Loans],
+    KEEPFILTERS ( Fact_Loans[StatusGroup] IN { "Completed", "Defaulted" } )
+)
+
+Defaulted Loans =
+CALCULATE ( [Number of Loans], KEEPFILTERS ( Fact_Loans[StatusGroup] = "Defaulted" ) )
+
+Open Loans =
+CALCULATE ( [Number of Loans], KEEPFILTERS ( Fact_Loans[StatusGroup] = "Open" ) )
+
+// KPI 4 – ratio with DIVIDE
+Default Rate =
+DIVIDE ( [Defaulted Loans], [Closed Loans] )
+
+Closed Volume =
+CALCULATE (
+    [Total Loan Volume],
+    KEEPFILTERS ( Fact_Loans[StatusGroup] IN { "Completed", "Defaulted" } )
+)
+
+Net Principal Loss =
+SUM ( Fact_Loans[NetPrincipalLoss] )
+
+Gross Principal Loss =
+SUM ( Fact_Loans[GrossPrincipalLoss] )
+
+Net Principal Loss (Closed) =
+CALCULATE (
+    [Net Principal Loss],
+    KEEPFILTERS ( Fact_Loans[StatusGroup] IN { "Completed", "Defaulted" } )
+)
+
+// KPI 6
+Loss Rate =
+DIVIDE ( [Net Principal Loss (Closed)], [Closed Volume] )
+
+Recovered Amount =
+[Gross Principal Loss] - [Net Principal Loss]
+
+// KPI 7
+Recovery Rate =
+DIVIDE ( [Recovered Amount], [Gross Principal Loss] )
+
+High-Risk Volume =
+CALCULATE (
+    [Total Loan Volume],
+    KEEPFILTERS ( Fact_Loans[RiskGrade] IN { "D", "E", "HR" } )
+)
+
+// KPI 9
+High-Risk Concentration =
+DIVIDE ( [High-Risk Volume], [Total Loan Volume] )
+
+// Inactive relationship: loans counted in the month they CLOSED,
+// not the month they were originated.
+Closed Loans (by Closing Date) =
+CALCULATE (
+    [Closed Loans],
+    USERELATIONSHIP ( Fact_Loans[ClosedDateKey], Dim_Date[DateKey] )
+)
+
+Defaulted Loans (by Closing Date) =
+CALCULATE (
+    [Defaulted Loans],
+    USERELATIONSHIP ( Fact_Loans[ClosedDateKey], Dim_Date[DateKey] )
+)
+
+Default Rate (by Closing Date) =
+DIVIDE ( [Defaulted Loans (by Closing Date)], [Closed Loans (by Closing Date)] )
+
+
+// ---------------------------------------------------------------------
+// 3. RETURN  (KPI 5, 8)
+// ---------------------------------------------------------------------
+
+// KPI 5 – BorrowerRate is a fraction (0.158 = 15.8%): format as %, no *100
+Weighted Avg Borrower Rate =
+DIVIDE (
+    SUMX ( Fact_Loans, Fact_Loans[BorrowerRate] * Fact_Loans[LoanOriginalAmount] ),
+    [Total Loan Volume]
+)
+
+// Service and collection fees are stored as NEGATIVE amounts, so they are added.
+Net Return Amount =
+CALCULATE (
+    SUM ( Fact_Loans[InterestAndFees] )
+        + SUM ( Fact_Loans[ServiceFees] )
+        + SUM ( Fact_Loans[CollectionFees] )
+        - SUM ( Fact_Loans[NetPrincipalLoss] ),
+    KEEPFILTERS ( Fact_Loans[StatusGroup] IN { "Completed", "Defaulted" } )
+)
+
+// KPI 8
+Net Return =
+DIVIDE ( [Net Return Amount], [Closed Volume] )
+
+
+// ---------------------------------------------------------------------
+// 4. TARGETS AND STATUS (Executive cards)
+// ---------------------------------------------------------------------
+
+Default Rate Target = 0.25
+Loss Rate Target = 0.15
+Recovery Rate Target = 0.05
+High-Risk Target = 0.25
+Borrower Rate Target = 0.15
+Net Return Target = 0
+
+Default Rate vs Target = [Default Rate] - [Default Rate Target]
+
+// Lower is better: % of the allowed default rate used up (100% = at the limit)
+Default Rate Target Use = DIVIDE ( [Default Rate], [Default Rate Target] )
+
+// Colour measures: Format visual > Callout value > Color > fx > Field value
+Default Rate Color =
+IF ( NOT ISBLANK ( [Default Rate] ),
+     IF ( [Default Rate] <= [Default Rate Target], "#1A9E77", "#D64550" ) )
+
+Loss Rate Color =
+IF ( NOT ISBLANK ( [Loss Rate] ),
+     IF ( [Loss Rate] <= [Loss Rate Target], "#1A9E77", "#D64550" ) )
+
+Recovery Rate Color =
+IF ( NOT ISBLANK ( [Recovery Rate] ),
+     IF ( [Recovery Rate] >= [Recovery Rate Target], "#1A9E77", "#D64550" ) )
+
+High-Risk Color =
+IF ( NOT ISBLANK ( [High-Risk Concentration] ),
+     IF ( [High-Risk Concentration] <= [High-Risk Target], "#1A9E77", "#D64550" ) )
+
+Net Return Color =
+IF ( NOT ISBLANK ( [Net Return] ),
+     IF ( [Net Return] >= [Net Return Target], "#1A9E77", "#D64550" ) )
+
+Borrower Rate Color =
+IF ( NOT ISBLANK ( [Weighted Avg Borrower Rate] ),
+     IF ( [Weighted Avg Borrower Rate] >= [Borrower Rate Target], "#1A9E77", "#E8A33D" ) )
+
+
+// ---------------------------------------------------------------------
+// 5. RANKINGS AND DYNAMIC TEXT
+// ---------------------------------------------------------------------
+
+Purpose Default Rank =
+IF (
+    ISINSCOPE ( Dim_LoanType[LoanPurposeLabel] ),
+    RANKX ( ALLSELECTED ( Dim_LoanType[LoanPurposeLabel] ), [Default Rate], , DESC, DENSE )
+)
+
+State Default Rank =
+IF (
+    ISINSCOPE ( Dim_Location[StateLabel] ),
+    RANKX ( ALLSELECTED ( Dim_Location[StateLabel] ), [Default Rate], , DESC, DENSE )
+)
+
+Selected Period =
+VAR FirstDate = CALCULATE ( MIN ( Dim_Date[FullDate] ), Fact_Loans )
+VAR LastDate  = CALCULATE ( MAX ( Dim_Date[FullDate] ), Fact_Loans )
+RETURN
+    "Loans originated " & FORMAT ( FirstDate, "mmm yyyy" ) & " – " & FORMAT ( LastDate, "mmm yyyy" )
+
+// Title of the drill-through page
+Segment Title =
+"Segment detail – "
+    & SELECTEDVALUE ( Dim_LoanType[LoanPurposeLabel], "all purposes" ) & " · "
+    & SELECTEDVALUE ( Fact_Loans[RiskGrade], "all grades" ) & " · "
+    & SELECTEDVALUE ( Dim_Location[StateLabel], "all states" )

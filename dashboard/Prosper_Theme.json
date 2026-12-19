@@ -1,0 +1,42 @@
+{
+  "name": "Prosper Risk",
+  "dataColors": [
+    "#1F3A5F",
+    "#2E86AB",
+    "#E8A33D",
+    "#D64550",
+    "#1A9E77",
+    "#7A5195",
+    "#8D99AE",
+    "#58A4B0"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F2933",
+  "tableAccent": "#1F3A5F",
+  "good": "#1A9E77",
+  "neutral": "#E8A33D",
+  "bad": "#D64550",
+  "maximum": "#D64550",
+  "center": "#F4E3B5",
+  "minimum": "#1A9E77",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 13, "color": "#1F3A5F" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#1F3A5F" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 26, "color": "#1F3A5F" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#52606D" }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#F5F7FA" } }, "transparency": 0 }]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E1E6EC" } }, "radius": 6 }],
+        "dropShadow": [{ "show": false }]
+      }
+    }
+  }
+}
